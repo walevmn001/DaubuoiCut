@@ -10,6 +10,7 @@
 pub mod config;
 pub mod ffmpeg;
 pub mod fs;
+pub mod hash;
 pub mod logging;
 
 pub use config::EngineConfig;

@@ -46,6 +46,28 @@ pub fn read_json<T: DeserializeOwned>(path: &Path) -> Result<T> {
     Ok(serde_json::from_str(&s)?)
 }
 
+/// Thông tin thống kê tệp (dùng để phát hiện thay đổi/relink).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FileStat {
+    pub size: u64,
+    pub mtime_ms: i64,
+}
+
+/// Lấy `size` + `mtime` (ms từ epoch) của tệp.
+pub fn stat(path: &Path) -> Result<FileStat> {
+    let md = fs::metadata(path)?;
+    let mtime_ms = md
+        .modified()
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_millis() as i64)
+        .unwrap_or(0);
+    Ok(FileStat {
+        size: md.len(),
+        mtime_ms,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

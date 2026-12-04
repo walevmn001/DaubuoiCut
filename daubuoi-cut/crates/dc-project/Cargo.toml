@@ -1,0 +1,17 @@
+[package]
+name = "dc-project"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "DaubuoiCut Project Engine: document model, .dbcutwork/.dbcut format, migration, autosave"
+
+[dependencies]
+dc-foundation = { workspace = true }
+dc-timeline = { workspace = true }
+dc-media = { workspace = true }
+dc-platform = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+zip = { workspace = true }

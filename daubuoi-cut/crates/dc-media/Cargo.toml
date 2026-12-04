@@ -1,0 +1,14 @@
+[package]
+name = "dc-media"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "DaubuoiCut Media Engine: media pool, probe metadata, derived assets, cache"
+
+[dependencies]
+dc-foundation = { workspace = true }
+dc-platform = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+blake3 = { workspace = true }

@@ -173,3 +173,24 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `3f13fed1e792ea519f2926407d6f1dbbecccea26` (đã `git fetch` xác minh HEAD trùng origin/main).
 - **Web checkpoint API:** id `ad08c6ed-af81-46b9-90c4-a20acbd327f4` (201 Created); report id `42df9dec-9934-4d25-83c3-2af99f065e12`. `next_task_id` = `2341ef59` (t922 — Project Engine, phase pos 9).
 - **Vấn đề tồn đọng:** T919 GPU chỉ kiểm chứng ở mức "không có adapter" (sandbox) — cần xác minh render thật trên máy tham chiếu Windows; các crate engine còn lại (dc-project, dc-timeline, dc-media, dc-video, dc-render, ...) thuộc các phase sau.
+
+---
+
+## CP-PM — Project & Media Engine (code)
+- **Ngày:** 2026-12-04
+- **Phase:** Project & Media (`3e6afb5d-e77d-422a-a751-56099a6f9bf3`, pos 9)
+- **Task hoàn thành (17/17):** `2341ef59`, `f967e0d3`, `9b311c4e`, `06882893`, `30f3abda`, `83357c68`, `66ee98cf`, `b1970862`, `cc12f5ad`, `27ef7aea`, `a203c9a4`, `54515ea4`, `f447ec80`, `370040a5`, `eabf3da9`, `03079416`, `b2e71999`
+- **Kết quả / bằng chứng:**
+  - **3 crate mới** trong `daubuoi-cut/`: `dc-project` (document + format + migration + persist), `dc-media` (asset/pool + probe + derived + waveform + cache), `dc-timeline` (model + ops).
+  - **Project Engine:** `ProjectDocument` (UUIDv7, `format_version=1`, media_pool, scenes) + `validate()`; hai định dạng lưu: `.dbcutwork` (thư mục `project.json`+`cache/`+`autosave/`) và bundle `.dbcut` (ZIP `manifest.json`+`project.json`, checksum **SHA-256**); `MigrationRegistry` chạy tuần tự additive, chặn project mới hơn (read-only); autosave debounce 800ms (ghi nguyên tử) + `recovery_check` theo mtime.
+  - **Media Engine:** media pool **content-addressed BLAKE3** (dedupe + relink có xác minh hash); probe FFmpeg chuẩn hoá `MediaInfo`; derived: `ThumbnailSpec` (`decode_frame_scaled`), `ProxySpec` (`transcode_proxy`), `WaveformData` (peak min/max + RMS theo bucket); `LruCache` quota + LRU evict.
+  - **Timeline Engine:** `Scene/SceneTracks/Track/Element` + ops thuần (overlaps/validate/split tôn trọng retime/move), pure & deterministic.
+  - **Bằng chứng chạy thật:**
+    - `cargo test --workspace` → **83 unit test PASS, 0 fail** (dc-foundation 15, dc-core-api 4, dc-platform 9, dc-probes 1, dc-timeline 10, dc-media 22, dc-project 22); **0 warning**.
+    - `cargo run --bin probe_project` → **RESULT: PASS** — **19/19** kiểm chứng: round-trip `.dbcutwork`/`.dbcut`, migration 0→1, autosave+recovery, media import + dedupe (BLAKE3 64 hex) + probe + relink + Offline, waveform từ PCM giải mã, thumbnail 256px, proxy H.264 320px, cache LRU evict.
+    - Hồi quy: `probe_ffmpeg` → PASS; `probe_avsync` → PASS (offset 0.0 ms, frame 60/60).
+  - **Sửa lỗi trong quá trình:** (1) `MediaTime` field private ⇒ dùng accessor `.ticks()` (bỏ truy cập `.0`); (2) bỏ gọi `saturating_add/sub` không tồn tại ⇒ dùng toán tử `+`/`-` (đã saturating trong impl); (3) bổ sung export `EffectId` ở `dc-foundation`; (4) `dc-media`/`dc-project` khai báo trong workspace nhưng chưa tồn tại ⇒ tạo crate.
+- **Commit hash:** `PENDING`
+- **Push:** `PENDING`
+- **Web checkpoint API:** `PENDING`; `next_task_id` = `PENDING`.
+- **Vấn đề tồn đọng:** Rendering thật (wgpu/GPU) vẫn chưa kiểm chứng trong sandbox (không adapter); crate engine còn lại (dc-audio, dc-video, dc-effects, dc-animation, dc-render, dc-command, dc-session, dc-bridge) thuộc các phase sau.

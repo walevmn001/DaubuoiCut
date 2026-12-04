@@ -137,6 +137,47 @@ impl FfmpegTools {
         Ok(())
     }
 
+    /// Giải mã 1 frame tại `at` rồi scale về `width` px (giữ tỉ lệ), ghi ra ảnh `out`.
+    pub fn decode_frame_scaled(&self, media: &Path, at: MediaTime, width: u32, out: &Path) -> Result<()> {
+        let status = Command::new(&self.ffmpeg)
+            .arg("-y")
+            .arg("-ss")
+            .arg(format!("{:.6}", at.as_seconds_f64()))
+            .arg("-i")
+            .arg(media)
+            .args(["-frames:v", "1"])
+            .arg("-vf")
+            .arg(format!("scale={width}:-2"))
+            .arg(out)
+            .status()
+            .map_err(|e| DcError::Platform(format!("ffmpeg decode_scaled lỗi: {e}")))?;
+        if !status.success() {
+            return Err(DcError::Media("ffmpeg decode frame (scaled) thất bại".into()));
+        }
+        Ok(())
+    }
+
+    /// Transcode tạo proxy (H.264 nhỏ, không audio) ghi ra `out` (mp4).
+    pub fn transcode_proxy(&self, media: &Path, width: u32, out: &Path) -> Result<()> {
+        let status = Command::new(&self.ffmpeg)
+            .arg("-y")
+            .arg("-i")
+            .arg(media)
+            .args(["-vf"])
+            .arg(format!("scale={width}:-2"))
+            .args([
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-an", "-movflags",
+                "+faststart",
+            ])
+            .arg(out)
+            .status()
+            .map_err(|e| DcError::Platform(format!("ffmpeg transcode_proxy lỗi: {e}")))?;
+        if !status.success() {
+            return Err(DcError::Media("ffmpeg tạo proxy thất bại".into()));
+        }
+        Ok(())
+    }
+
     /// Giải mã audio ra PCM f32 little-endian, mono, ở `sample_rate`.
     /// Trả về số mẫu đã ghi (ước lượng qua kích thước file).
     pub fn decode_audio_pcm(&self, media: &Path, sample_rate: u32, out: &Path) -> Result<u64> {

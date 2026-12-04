@@ -10,6 +10,10 @@ description = "DaubuoiCut integration probes: FFmpeg, GPU (wgpu), Audio/A-V sync
 dc-foundation = { workspace = true }
 dc-core-api = { workspace = true }
 dc-platform = { workspace = true }
+dc-timeline = { workspace = true }
+dc-media = { workspace = true }
+dc-project = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
 env_logger = { workspace = true }
@@ -28,6 +32,10 @@ path = "src/bin/probe_ffmpeg.rs"
 [[bin]]
 name = "probe_avsync"
 path = "src/bin/probe_avsync.rs"
+
+[[bin]]
+name = "probe_project"
+path = "src/bin/probe_project.rs"
 
 [[bin]]
 name = "probe_gpu"

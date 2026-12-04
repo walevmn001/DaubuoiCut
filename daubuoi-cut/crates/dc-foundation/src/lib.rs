@@ -14,5 +14,5 @@ pub mod math;
 pub mod time;
 
 pub use error::{DcError, Result};
-pub use id::{Id, MediaId, ProjectId, SceneId, TrackId, ElementId, JobId};
+pub use id::{Id, MediaId, ProjectId, SceneId, TrackId, ElementId, JobId, EffectId};
 pub use time::{FrameRate, MediaTime, TICKS_PER_SECOND};

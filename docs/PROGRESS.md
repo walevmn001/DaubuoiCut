@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (Kế hoạch/Foundation — HOÀN TẤT)
+Cập nhật lần cuối: 2026-12-04 (Project & Media Engine — HOÀN TẤT)
 
 ## Bảng trạng thái theo Phase
 
@@ -15,7 +15,8 @@ Cập nhật lần cuối: 2026-12-04 (Kế hoạch/Foundation — HOÀN TẤT)
 | P6 | Đặc tả sản phẩm | 7 | 7 | 0 | 0 |
 | P7 | UI/UX & roadmap | 6 | 6 | 0 | 0 |
 | Kế hoạch | Khởi tạo Foundation (code) | 13 | 13 | 0 | 0 |
-| **Tổng** | | **94** | **94** | **0** | **0** |
+| Project & Media | Project & Media Engine (code) | 17 | 17 | 0 | 0 |
+| **Tổng** | | **111** | **111** | **0** | **0** |
 
 ## Chi tiết Task
 
@@ -156,6 +157,28 @@ Bằng chứng: thư mục code `daubuoi-cut/` (workspace Rust) + lệnh test/pr
 | 151a6d05 | Kiểm tra GPU Rendering | done_verified | `probe_gpu` (feature `gpu`) → `NO_ADAPTER` exit 3 — trung thực: sandbox không GPU |
 | f3d4106a | Kiểm tra Audio và A/V Sync | done_verified | `probe_avsync` → RESULT: PASS (beep [0.5,1.5]s, offset 0.0 ms; frame 60/60) |
 | afcfe8bb | Báo cáo Foundation | done_verified | `CHECKPOINT_LOG.md` CP-KH + report/checkpoint web |
+
+### Project & Media — Project & Media Engine (code) (17/17) — HOÀN TẤT
+Bằng chứng: crates `dc-project`, `dc-media`, `dc-timeline` (workspace `daubuoi-cut/`) + `probe_project` (19/19 PASS) + `cargo test --workspace` (83 PASS). Phase web `3e6afb5d-e77d-422a-a751-56099a6f9bf3` (pos 9).
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| 2341ef59 | Xây dựng Project Engine | done_verified | `dc-project/src/document.rs` — `ProjectDocument`, `ProjectMetadata/Settings`, `ViewState`, `validate()`; 6 unit test |
+| f967e0d3 | Định dạng project DBcutwork | done_verified | `dc-project/src/format.rs` — `save_workdir/load_workdir` (project.json + `cache/` + `autosave/`); probe round-trip PASS |
+| 9b311c4e | Định dạng project DBcut | done_verified | `dc-project/src/format.rs` — `save_bundle/load_bundle` (ZIP + `manifest.json` + SHA-256 checksum); round-trip + phát hiện checksum sai |
+| 06882893 | Project Versioning | done_verified | `FORMAT_VERSION=1` + `dc-project/src/migration.rs` `MigrationRegistry` (target version, needs_migration) |
+| 30f3abda | Project Migration | done_verified | `MigrationRegistry::migrate_document` — chạy tuần tự, additive; chặn version mới hơn (read-only); 5 unit test + probe PASS |
+| 83357c68 | Autosave | done_verified | `dc-project/src/persist.rs` — `AutosaveManager` (debounce 800ms) + `write_autosave` ghi nguyên tử |
+| 66ee98cf | Crash Recovery | done_verified | `dc-project/src/persist.rs` — `recovery_check` so mtime autosave vs project.json; probe PASS |
+| b1970862 | Media Import | done_verified | `dc-media/src/asset.rs` — `MediaPool::import_path` (hash→dedupe→probe→add); probe import PASS |
+| cc12f5ad | Media Metadata | done_verified | `dc-media/src/probe.rs` — `MediaInfo`/`VideoInfo`/`AudioInfo` + `media_info_from_probe`; probe PASS |
+| 27ef7aea | Media Identity | done_verified | `dc-platform/src/hash.rs` (BLAKE3) + `MediaPool` content-addressed dedupe; probe dedupe PASS |
+| a203c9a4 | Media Relink | done_verified | `MediaPool::relink` (xác minh hash khớp trước khi đổi uri); probe relink + Offline PASS |
+| 54515ea4 | Thumbnail Engine | done_verified | `dc-media/src/derived.rs` `ThumbnailSpec` + `FfmpegTools::decode_frame_scaled`; probe thumbnail 256px PASS |
+| f447ec80 | Audio Waveform | done_verified | `dc-media/src/waveform.rs` — `WaveformData::compute` (peak min/max + RMS theo bucket); probe PASS (PCM 48kHz) |
+| 370040a5 | Cache Manager | done_verified | `dc-media/src/cache.rs` — `LruCache` quota + LRU evict; probe PASS |
+| eabf3da9 | Proxy Media | done_verified | `dc-media/src/derived.rs` `ProxySpec` + `FfmpegTools::transcode_proxy`; probe proxy H.264 320px PASS |
+| 03079416 | Timeline Data Model | done_verified | `dc-timeline/src/model.rs` — `Scene/SceneTracks/Track/Element` + 4 unit test |
+| b2e71999 | Timeline Serialization | done_verified | serde trên toàn mô hình + `dc-project` lưu/đọc scene; 10 unit test `dc-timeline` PASS |
 
 ## Ghi chú
 - Bảng Task chi tiết cho P1–P7 sẽ được điền khi bắt đầu từng Phase.
