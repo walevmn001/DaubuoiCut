@@ -115,3 +115,22 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `efe673fc9a115ec19a8f9fe2d17b3b36c943ba35` (đã `git fetch` xác minh HEAD trùng origin/main).
 - **Web checkpoint API:** id `b8ec22df-7e05-47aa-8eec-e5187cb39142` (201 Created). `next_task_id` = `c00611c0` (P6-T1).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime); **Q-P0-4** (license FFmpeg/SoundTouch LGPL — chốt ở P6).
+
+---
+
+## CP-P6 — Đặc tả sản phẩm và tiêu chí nghiệm thu
+- **Ngày:** 2026-12-04
+- **Phase:** P6 (`ee2a7b83-97b9-4e29-9af1-729ccaf1e6fe`)
+- **Task hoàn thành (7/7):** `c00611c0`, `48ef7927`, `683a0a9b`, `c6fc75d0`, `18ce5ccb`, `ad2eec8a`, `96147156`
+- **Kết quả / bằng chứng** (`docs/PRODUCT_SPEC.md`, §1–§6):
+  - §1 Phạm vi & personas U1–U4 (creator/prosumer/small-team/integrator); in/out-scope; 5 điểm khác biệt (native, Transitions, effects mở, plugin/API+headless, license an toàn).
+  - §2 Product Requirements MoSCoW **F01–F14** + user stories US-01..06 + ràng buộc (Windows, offline-first, không sửa file nguồn).
+  - §3 NFR/hiệu năng **P-01..P-08** (UI 60 fps; seek <250 ms cached; export ≥1× SW / ≥4× HW; cold start <3 s; RAM <2 GB) + ổn định + bảo mật + i18n VI/EN + determinism.
+  - §4 Chiến lược test (unit/integration/golden/E2E/perf/fuzz/compliance) + bộ TB/CL/OV/SN/KF/AU/EF/EX/MG/CM/**TR/LP/RC** + máy tham chiếu + DoD.
+  - §5 **Rà soát license (giải quyết Q-P0-4):** FFmpeg **LGPL-2.1+**, SoundTouch/soundtouchjs **LGPL-2.1**, mediabunny **MPL-2.0**, wgpu MIT/Apache, ffmpeg-next WTFPL, blake3 CC0/Apache, serde/uuid MIT/Apache; kế hoạch dynamic-link LGPL + tránh encoder GPL (OpenH264/HW) + `cargo-deny`/NOTICE.
+  - §6 Truy vết task + ma trận tiêu chí nghiệm thu.
+- **Quyết định:** D-008 (chiến lược license), D-009 (phạm vi sản phẩm v1).
+- **Commit hash:** `381c657a2cd6b05a25c8231b006f3f84e7e21cf7`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `381c657a2cd6b05a25c8231b006f3f84e7e21cf7` (đã `git fetch` xác minh HEAD trùng origin/main).
+- **Web checkpoint API:** id `3263ac68-4576-4e96-bf38-bd2cb1819e7e` (201 Created). `next_task_id` = `0e19e3df` (P7-T1).
+- **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime); Q-P0-5 (shallow clone). **Q-P0-4 đã đóng.**
