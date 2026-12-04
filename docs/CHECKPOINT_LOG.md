@@ -49,3 +49,19 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `f69c71db07688b4c7cf4cfee844252420458726d` (đã `git fetch` xác minh HEAD trùng origin/main).
 - **Web checkpoint API:** id `8c4d287d-680e-4706-a628-37bdb6b0ea9e` (201 Created). Ghi chú: trường `git_metadata` không được API lưu (trả `null`); commit hash đã ghi trong `summary`/`tests` và trong mục này. `next_task_id` = `2e4bb738` (P3-T1).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy build), Q-P0-4 (license), Q-P0-5 (shallow); repo mới còn biến động.
+
+---
+
+## CP-P3 — Đối chiếu Classic và OpenCut mới
+- **Ngày:** 2026-12-04
+- **Phase:** P3 (`dc09cc29-8a02-4f80-b7be-6cd176f0d872`)
+- **Task hoàn thành (7/7):** `2e4bb738`, `7a81dd27`, `5039f4fb`, `398384b5`, `66021933`, `9e3e8787`, `688699a7`
+- **Kết quả / bằng chứng** (`docs/COMPARISON_REPORT.md`):
+  - Taxonomy chuẩn hóa **F01–F14**; ma trận: Classic **11/14 nhóm** dùng được (2 partial) vs OpenCut mới **0/14 nhóm nghiệp vụ**.
+  - Thay đổi kiến trúc: Next/Turborepo → TanStack Start/moonrepo; Rust core thật (classic) vs chưa có (mới). Data model: `MediaTime` integer + `SceneTracks` (classic) vs chưa định nghĩa (mới).
+  - Khoảng trống chiến lược: Transitions, effects phong phú, track lock, Editor API/plugin.
+  - Đề xuất kỹ thuật cho DaubuoiCut: Windows desktop native + Rust core + FFmpeg + command pattern + plugin boundary.
+- **Commit hash:** `1fa85d32396513286d22ae28daf6d04d3b905196`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `1fa85d32396513286d22ae28daf6d04d3b905196` (đã `git fetch` xác minh).
+- **Web checkpoint API:** id `9e79d328-ddcb-49f1-87f5-b738eb37ce2b` (201 Created). `next_task_id` = `f5c20ec3` (P4-T1).
+- **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime), Q-P0-4 (license).
