@@ -19,3 +19,18 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `ac5366aea136ff6668fd15a911bd51f5b0832dd0` (đã `git fetch` xác minh HEAD trùng origin/main, working tree sạch). Chủ dự án xác nhận push thẳng vào `main`.
 - **Web checkpoint API:** id `ca0fc564-871c-4ed5-847a-3c8b2bdc6fc9` (201 Created).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy thử full build), Q-P0-3, Q-P0-4, Q-P0-5.
+
+---
+
+## CP-P1 — Kiểm kê toàn bộ tính năng OpenCut Classic
+- **Ngày:** 2026-12-04
+- **Phase:** P1 (`083da311-4d16-4dcd-a421-98732e1b7050`)
+- **Task hoàn thành (16/16):** `fcf10e47`, `fc6eccb3`, `c3f21a4f`, `1df9f845`, `8bd48b24`, `3d0e3160`, `b622cf05`, `7cf73526`, `0d51cb89`, `00da964b`, `89fc3566`, `6e778e86`, `3b686541`, `e242ed57`, `b1c4b397`, `8c073547`
+- **Kết quả / bằng chứng:**
+  - `docs/CLASSIC_FEATURE_CATALOG.md`: bề mặt UI/routes, project model, media, timeline/track/clip, transform, audio, text/subtitle/transcription, effects, keyframes, playback, export, undo/redo + đánh giá mức xác minh.
+  - Bằng chứng: `project/types.ts`, `timeline/types.ts`, `animation/types.ts`, `masks/types.ts`, `actions/definitions.ts`, `commands/**`, `core/managers/**`, `services/renderer/**`, `export/**`.
+  - Phát hiện: docs kiến trúc lỗi thời (`src/lib/*`, `src/stores/*` không còn ở HEAD).
+- **Commit hash:** `__PENDING__`
+- **Push:** `__PENDING__`
+- **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime), Q-P0-4 (license).
+- **Web checkpoint API:** sẽ tạo sau commit/push.

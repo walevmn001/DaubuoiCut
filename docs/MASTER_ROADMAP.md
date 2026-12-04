@@ -35,22 +35,22 @@
 - [x] T7 `fa5f8127` Khởi tạo hệ thống Roadmap, Checkpoint và Git
 
 ### P1 — Kiểm kê toàn bộ tính năng OpenCut Classic (16 task)
-- [ ] `fcf10e47` Khám phá bề mặt giao diện & điểm vào chức năng
-- [ ] `fc6eccb3` Project & quản lý phiên làm việc
-- [ ] `c3f21a4f` Media Library & nhập tài nguyên
-- [ ] `1df9f845` Timeline, Track và Clip
-- [ ] `8bd48b24` Video, Transform và Canvas
-- [ ] `3d0e3160` Audio và xử lý âm thanh
-- [ ] `b622cf05` Text, Caption và Subtitle
-- [ ] `7cf73526` Effects, Filters và Transitions
-- [ ] `0d51cb89` Animation và Keyframes
-- [ ] `00da964b` Preview và Playback
-- [ ] `89fc3566` Export và Render
-- [ ] `6e778e86` Undo/Redo, phím tắt và tiện ích
-- [ ] `3b686541` Truy vết source code từng tính năng Classic
-- [ ] `e242ed57` Đánh giá trạng thái & mức độ xác minh Classic
-- [ ] `b1c4b397` Hoàn thiện danh mục tính năng Classic
-- [ ] `8c073547` Checkpoint P1 — Roadmap & push main
+- [x] `fcf10e47` Khám phá bề mặt giao diện & điểm vào chức năng
+- [x] `fc6eccb3` Project & quản lý phiên làm việc
+- [x] `c3f21a4f` Media Library & nhập tài nguyên
+- [x] `1df9f845` Timeline, Track và Clip
+- [x] `8bd48b24` Video, Transform và Canvas
+- [x] `3d0e3160` Audio và xử lý âm thanh
+- [x] `b622cf05` Text, Caption và Subtitle
+- [x] `7cf73526` Effects, Filters và Transitions
+- [x] `0d51cb89` Animation và Keyframes
+- [x] `00da964b` Preview và Playback
+- [x] `89fc3566` Export và Render
+- [x] `6e778e86` Undo/Redo, phím tắt và tiện ích
+- [x] `3b686541` Truy vết source code từng tính năng Classic
+- [x] `e242ed57` Đánh giá trạng thái & mức độ xác minh Classic
+- [x] `b1c4b397` Hoàn thiện danh mục tính năng Classic
+- [x] `8c073547` Checkpoint P1 — Roadmap & push main
 
 ### P2 — Kiểm kê toàn bộ tính năng OpenCut mới (11 task)
 - [ ] `87bd5b8a` Khám phá module & điểm vào OpenCut mới
