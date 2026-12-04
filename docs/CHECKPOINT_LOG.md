@@ -30,7 +30,7 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
   - `docs/CLASSIC_FEATURE_CATALOG.md`: bề mặt UI/routes, project model, media, timeline/track/clip, transform, audio, text/subtitle/transcription, effects, keyframes, playback, export, undo/redo + đánh giá mức xác minh.
   - Bằng chứng: `project/types.ts`, `timeline/types.ts`, `animation/types.ts`, `masks/types.ts`, `actions/definitions.ts`, `commands/**`, `core/managers/**`, `services/renderer/**`, `export/**`.
   - Phát hiện: docs kiến trúc lỗi thời (`src/lib/*`, `src/stores/*` không còn ở HEAD).
-- **Commit hash:** `__PENDING__`
-- **Push:** `__PENDING__`
+- **Commit hash:** `31d82e471f3a82f408b30e5d9d2082dc5f9aea0b`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `31d82e471f3a82f408b30e5d9d2082dc5f9aea0b` (đã xác minh).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime), Q-P0-4 (license).
-- **Web checkpoint API:** sẽ tạo sau commit/push.
+- **Web checkpoint API:** id `31529699-4202-4067-b4f4-ba4b8007c050` (201 Created).
