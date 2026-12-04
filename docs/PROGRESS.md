@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (P4)
+Cập nhật lần cuối: 2026-12-04 (P5)
 
 ## Bảng trạng thái theo Phase
 
@@ -11,10 +11,10 @@ Cập nhật lần cuối: 2026-12-04 (P4)
 | P2 | Tính năng OpenCut mới | 11 | 11 | 0 | 0 |
 | P3 | Đối chiếu hai phiên bản | 7 | 7 | 0 | 0 |
 | P4 | Thuật toán & luồng xử lý | 16 | 16 | 0 | 0 |
-| P5 | Thiết kế engine độc lập | 11 | 0 | 0 | 11 |
+| P5 | Thiết kế engine độc lập | 11 | 11 | 0 | 0 |
 | P6 | Đặc tả sản phẩm | 7 | 0 | 0 | 7 |
 | P7 | UI/UX & roadmap | 6 | 0 | 0 | 6 |
-| **Tổng** | | **81** | **57** | **0** | **24** |
+| **Tổng** | | **81** | **68** | **0** | **13** |
 
 ## Chi tiết Task
 
@@ -99,7 +99,22 @@ Bằng chứng: `ALGORITHM_REPORT.md` (§1–§15), dựa trên mã nguồn Clas
 | 1e98b933 | Hoàn thiện báo cáo thuật toán | done_verified | `ALGORITHM_REPORT.md` |
 | 61873de7 | Checkpoint P4 | done_verified | `CHECKPOINT_LOG.md` CP-P4 |
 
-### P5 — Engine spec (0/11) — chưa bắt đầu
+### P5 — Engine spec (11/11) — HOÀN TẤT
+Bằng chứng: `ENGINE_SPEC.md` (§0–§10 + Phụ lục A–C), kế thừa `ALGORITHM_REPORT.md` (P4) + định hướng `COMPARISON_REPORT.md` (P3).
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| d987ebc4 | Ranh giới module & kiến trúc tổng thể | done_verified | Engine Spec §0 (14 crate, 6 tầng, sơ đồ boundary) |
+| 05fe33fa | Project Engine & định dạng project | done_verified | Engine Spec §1 (`.dbcutwork`/`.dbcut` ZIP, UUIDv7, migration) |
+| a9b2de84 | Timeline Engine | done_verified | Engine Spec §2 (`SceneTracks`, split/move/slip/slide/roll/snap) |
+| 847f9eb5 | Media Engine | done_verified | Engine Spec §3 (media pool content-hash, probe FFmpeg, derived) |
+| 26970cfb | Audio & Video Engine | done_verified | Engine Spec §4–§5 (mix graph, lookahead; wgpu compositor, FrameDescriptor) |
+| 5479d8c8 | Effects, Animation & Transition Engine | done_verified | Engine Spec §6 (channel/keyframe, effect pass, **Transition mới**) |
+| f71a76fc | Preview, Render & Export Engine | done_verified | Engine Spec §7 (scheduler, render graph, FFmpeg export, headless CLI) |
+| 0a8d385b | Đánh giá công nghệ & thư viện | done_verified | Engine Spec §8 (Rust/wgpu/FFmpeg LGPL/SoundTouch LGPL/serde...) |
+| eab0e2bd | Bảo mật, ổn định & quản lý tài nguyên | done_verified | Engine Spec §9 (plugin sandbox, capability, budget, crash recovery) |
+| 61f8f5b9 | Hoàn thiện Independent Engine Specification | done_verified | Engine Spec §10 (ma trận phụ thuộc, Engine API, truy vết task) |
+| 29efd89d | Checkpoint P5 | done_verified | `CHECKPOINT_LOG.md` CP-P5 |
+
 ### P6 — Product spec (0/7) — chưa bắt đầu
 ### P7 — UI/UX & roadmap (0/6) — chưa bắt đầu
 

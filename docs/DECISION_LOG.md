@@ -25,3 +25,7 @@ Sau khi phân tích thuật toán (`ALGORITHM_REPORT.md`), chốt baseline engin
 (d) pipeline render **descriptor frame → GPU compositor + texture cache**;
 (e) **keyframe đa dạng** (segment/tangent/extrapolation, giải bezier binary-search 20 vòng).
 Lý do: đây là các thành phần đã được kiểm chứng trong Classic và tất định, phù hợp làm nền. Hệ quả: các khoảng trống (Transitions, Plugin API/Scripting, effects phong phú, headless/CLI) sẽ do DaubuoiCut tự thiết kế — đưa vào `ENGINE_SPEC.md` (P5).
+
+## D-007 | 2026-12-04 | Kiến trúc engine độc lập: 14 crate phân tầng + boundary C ABI/message
+Chốt kiến trúc engine cho DaubuoiCut (`ENGINE_SPEC.md §0`): (a) tách UI hoàn toàn, giao tiếp qua **Engine API** (C ABI + message serde + event stream); (b) phân tầng 6 lớp với **14 crate** (`dc-foundation`, `dc-core-api`, `dc-platform`, `dc-project`, `dc-timeline`, `dc-media`, `dc-audio`, `dc-video`, `dc-animation`, `dc-effects`, `dc-render`, `dc-command`, `dc-session`, `dc-bridge`/`dc-plugin-host`/`dc-app`); (c) phụ thuộc **một chiều, không chu trình** (ma trận §10.2); (d) GPU **wgpu** native (thay WebGL/WASM của Classic), decode/encode **FFmpeg LGPL**, time-stretch **SoundTouch LGPL**, serialization **serde** (JSON cho project, bincode cho cache).
+Lý do: đáp ứng yêu cầu engine độc lập UI và đa nền tảng; license LGPL an toàn cho thương mại; kế thừa model đã kiểm chứng của Classic (D-006). Hệ quả: P6 chốt license & phi chức năng; P7 thiết kế UI trên boundary này. Rủi ro license FFmpeg/SoundTouch được theo dõi ở Q-P0-4.

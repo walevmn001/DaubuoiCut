@@ -2,7 +2,7 @@
 
 > Mục tiêu: Nghiên cứu toàn diện OpenCut Classic & OpenCut (bản viết lại) để thiết kế engine độc lập cho phần mềm chỉnh sửa video Windows Desktop (mã nội bộ: **DaubuoiCut**).
 >
-> Trạng thái tổng: **Đang thực hiện** — Tiến độ khởi tạo.
+> Trạng thái tổng: **Đang thực hiện** — P0–P5 hoàn tất; còn P6 (đặc tả sản phẩm) và P7 (UI/UX & roadmap).
 
 ## Quy tắc bất biến (BẮT BUỘC)
 
@@ -93,18 +93,19 @@ Bằng chứng: `docs/ALGORITHM_REPORT.md` (§1–§15).
 - [x] `1e98b933` Hoàn thiện báo cáo thuật toán
 - [x] `61873de7` Checkpoint P4 — Roadmap & push main
 
-### P5 — Thiết kế engine độc lập cho sản phẩm riêng (11 task)
-- [ ] `d987ebc4` Ranh giới module & kiến trúc tổng thể
-- [ ] `05fe33fa` Project Engine và định dạng project
-- [ ] `a9b2de84` Timeline Engine
-- [ ] `847f9eb5` Media Engine
-- [ ] `26970cfb` Audio và Video Engine
-- [ ] `5479d8c8` Effects, Animation và Transition Engine
-- [ ] `f71a76fc` Preview, Render và Export Engine
-- [ ] `0a8d385b` Đánh giá công nghệ và thư viện
-- [ ] `eab0e2bd` Bảo mật, ổn định và quản lý tài nguyên
-- [ ] `61f8f5b9` Hoàn thiện Independent Engine Specification
-- [ ] `29efd89d` Checkpoint P5 — Roadmap & push main
+### P5 — Thiết kế engine độc lập cho sản phẩm riêng (11 task) — HOÀN TẤT
+Bằng chứng: `docs/ENGINE_SPEC.md` (§0–§10 + Phụ lục A–C).
+- [x] `d987ebc4` Ranh giới module & kiến trúc tổng thể
+- [x] `05fe33fa` Project Engine và định dạng project
+- [x] `a9b2de84` Timeline Engine
+- [x] `847f9eb5` Media Engine
+- [x] `26970cfb` Audio và Video Engine
+- [x] `5479d8c8` Effects, Animation và Transition Engine
+- [x] `f71a76fc` Preview, Render và Export Engine
+- [x] `0a8d385b` Đánh giá công nghệ và thư viện
+- [x] `eab0e2bd` Bảo mật, ổn định và quản lý tài nguyên
+- [x] `61f8f5b9` Hoàn thiện Independent Engine Specification
+- [x] `29efd89d` Checkpoint P5 — Roadmap & push main
 
 ### P6 — Đặc tả sản phẩm và tiêu chí nghiệm thu (7 task)
 - [ ] `c00611c0` Phạm vi sản phẩm và nhóm người dùng
@@ -140,7 +141,8 @@ Bằng chứng: `docs/ALGORITHM_REPORT.md` (§1–§15).
 │   ├── CLASSIC_FEATURE_CATALOG.md      # danh mục tính năng OpenCut Classic (P1)
 │   ├── OPENCUT_NEW_FEATURE_CATALOG.md  # danh mục tính năng OpenCut mới (P2)
 │   ├── COMPARISON_REPORT.md            # đối chiếu Classic vs mới (P3)
-│   └── ALGORITHM_REPORT.md             # phân tích thuật toán & luồng xử lý (P4)
+│   ├── ALGORITHM_REPORT.md             # phân tích thuật toán & luồng xử lý (P4)
+│   └── ENGINE_SPEC.md                  # đặc tả engine độc lập (P5)
 └── sources/                      # (gitignore) clone read-only 2 repo
     ├── opencut-classic/
     └── opencut/
