@@ -313,6 +313,30 @@ impl SceneTracks {
     pub fn all_tracks(&self) -> impl Iterator<Item = &Track> {
         self.main.iter().chain(self.overlay.iter()).chain(self.audio.iter())
     }
+    /// Duyệt mọi track có thể sửa (main, overlay, audio).
+    pub fn all_tracks_mut(&mut self) -> impl Iterator<Item = &mut Track> {
+        self.main
+            .iter_mut()
+            .chain(self.overlay.iter_mut())
+            .chain(self.audio.iter_mut())
+    }
+    /// Tìm track theo id (bất kỳ nhóm nào).
+    pub fn find_track(&self, id: TrackId) -> Option<&Track> {
+        self.all_tracks().find(|t| t.id == id)
+    }
+    /// Tìm track có thể sửa theo id.
+    pub fn find_track_mut(&mut self, id: TrackId) -> Option<&mut Track> {
+        self.all_tracks_mut().find(|t| t.id == id)
+    }
+    /// Thêm một track vào đúng nhóm theo `kind`.
+    pub fn push_track(&mut self, track: Track) {
+        match track.kind {
+            TrackKind::Audio => self.audio.push(track),
+            TrackKind::Video | TrackKind::Text | TrackKind::Graphic | TrackKind::Effect => {
+                self.main.push(track)
+            }
+        }
+    }
 }
 
 /// Scene = một không gian dựng (tương đương 1 sequence).
