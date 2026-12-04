@@ -3,7 +3,7 @@
 | ID | Ngày | Câu hỏi / Vấn đề | Ảnh hưởng | Trạng thái |
 |---|---|---|---|---|
 | Q-P0-1 | 2026-12-04 | Không thể **chạy thử build** cả hai repo trong sandbox (thiếu Docker, moon/proto, wasm-pack; dung lượng ~2.7GB; version pin lệch). | Task `ea6a46fe` chỉ đạt phần "xác định quy trình", phần "chạy thử" bị hạn chế. | Mở — BLOCKED một phần |
-| Q-P0-2 | 2026-12-04 | Push checkpoint nên vào `main` trực tiếp hay branch agent (`trae/agent-PSmdWK`)? Project ghi rõ "push main"; quy ước an toàn chung khuyến nghị không push thẳng `main`. | Ảnh hưởng quy trình checkpoint mỗi Phase. | Mở — cần chủ dự án xác nhận |
+| Q-P0-2 | 2026-12-04 | Push checkpoint nên vào `main` trực tiếp hay branch agent (`trae/agent-PSmdWK`)? | Ảnh hưởng quy trình checkpoint mỗi Phase. | **ĐÃ GIẢI QUYẾT** → push thẳng `main` (D-005) |
 | Q-P0-3 | 2026-12-04 | Phạm vi "OpenCut mới" đang rất sơ khai (130 file). Có cần chờ/track thêm commit mới, hay chốt tại SHA `e6680107`? | Ảnh hưởng P2 (kiểm kê tính năng mới). | Mở |
 | Q-P0-4 | 2026-12-04 | License thực tế của `mediabunny`, `soundtouchjs` chưa xác minh (nghi vấn LGPL với SoundTouch). | Rủi ro phân phối thương mại. | Mở — xử lý ở P6 |
 | Q-P0-5 | 2026-12-04 | Vì dùng `--depth 1`, lịch sử thay đổi (ai thêm gì, khi nào) không truy được. | Ảnh hưởng các phân tích cần lịch sử. | Theo dõi |

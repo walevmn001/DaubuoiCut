@@ -14,5 +14,5 @@ Lý do: thiếu Docker/moon/proto/wasm-pack; dung lượng thấp; version pin l
 ## D-004 | 2026-12-04 | Không ghi token API vào bất kỳ file/commit nào
 Lý do: bảo mật (security policy của project). Hệ quả: `ai-context.json` bị `.gitignore`.
 
-## D-005 | 2026-12-04 | Cách push checkpoint (đang cân nhắc)
-Project yêu cầu "commit và PUSH lên branch `main`" sau mỗi Phase. Repo hiện ở branch `trae/agent-PSmdWK`, remote `origin` = `walevmn001/DaubuoiCut`. → Cần chốt: push trực tiếp vào `main` hay vào branch agent. **Chờ xác nhận** (xem `OPEN_QUESTIONS.md` Q-P0-2).
+## D-005 | 2026-12-04 | Push checkpoint thẳng vào branch `main`
+Project yêu cầu "commit và PUSH lên branch `main`" sau mỗi Phase. Repo: remote `origin` = `walevmn001/DaubuoiCut`. Chủ dự án đã **xác nhận chọn push thẳng vào `main`**. Hệ quả: mỗi checkpoint push `HEAD:main`; xác minh `HEAD == origin/main` sau push. (Lưu ý: đây là quyết định có chủ đích của chủ dự án, trái với khuyến nghị an toàn chung về push trực tiếp `main`.)
