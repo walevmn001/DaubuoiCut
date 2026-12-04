@@ -1,0 +1,7 @@
+# Research source repositories (read-only mirrors; never commit)
+/sources/
+
+# API context snapshot (contains secret project token — never commit)
+/ai-context.json
+/tmp/
+*.log
