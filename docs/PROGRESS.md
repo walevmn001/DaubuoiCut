@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (P6)
+Cập nhật lần cuối: 2026-12-04 (P7 — HOÀN TẤT)
 
 ## Bảng trạng thái theo Phase
 
@@ -13,8 +13,8 @@ Cập nhật lần cuối: 2026-12-04 (P6)
 | P4 | Thuật toán & luồng xử lý | 16 | 16 | 0 | 0 |
 | P5 | Thiết kế engine độc lập | 11 | 11 | 0 | 0 |
 | P6 | Đặc tả sản phẩm | 7 | 7 | 0 | 0 |
-| P7 | UI/UX & roadmap | 6 | 0 | 0 | 6 |
-| **Tổng** | | **81** | **75** | **0** | **6** |
+| P7 | UI/UX & roadmap | 6 | 6 | 0 | 0 |
+| **Tổng** | | **81** | **81** | **0** | **0** |
 
 ## Chi tiết Task
 
@@ -127,7 +127,16 @@ Bằng chứng: `PRODUCT_SPEC.md` (§1–§6). Giải quyết **Q-P0-4** (licens
 | ad2eec8a | Hoàn thiện Product Specification | done_verified | Product Spec §6 (truy vết task, ma trận nghiệm thu) |
 | 96147156 | Checkpoint P6 | done_verified | `CHECKPOINT_LOG.md` CP-P6 |
 
-### P7 — UI/UX & roadmap (0/6) — chưa bắt đầu
+### P7 — UI/UX & roadmap (6/6) — HOÀN TẤT
+Bằng chứng: `UI_UX_REQUIREMENTS.md`, `ROADMAP_AND_BACKLOG.md`, `RESEARCH_ACCEPTANCE.md`. **Khóa baseline** (D-010).
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| 0e19e3df | Yêu cầu UX không áp đặt thiết kế | done_verified | UI/UX Req §1–§4 (10 nguyên tắc, IA, workflow, trạng thái) |
+| 17ba1cc1 | Bàn giao UI/UX Requirements | done_verified | UI/UX Req §5 (hợp đồng UI↔Engine, checklist, ranh giới) |
+| be8d2f08 | Roadmap MVP & giai đoạn mở rộng | done_verified | Roadmap §1 (M0–M8, MVP=M0–M6, v1.1–v2.x) |
+| c5621830 | Backlog phát triển có dependency | done_verified | Roadmap §2 (BL-001..BL-035 + đồ thị phụ thuộc + đường găng) |
+| 26ea7907 | Nghiệm thu bộ nghiên cứu & khóa baseline | done_verified | `RESEARCH_ACCEPTANCE.md` (đối chiếu quy tắc, khóa baseline) |
+| fc9ac5b9 | Checkpoint P7 — nghiệm thu cuối | done_verified | `CHECKPOINT_LOG.md` CP-P7 |
 
 ## Ghi chú
 - Bảng Task chi tiết cho P1–P7 sẽ được điền khi bắt đầu từng Phase.

@@ -2,7 +2,7 @@
 
 > Mục tiêu: Nghiên cứu toàn diện OpenCut Classic & OpenCut (bản viết lại) để thiết kế engine độc lập cho phần mềm chỉnh sửa video Windows Desktop (mã nội bộ: **DaubuoiCut**).
 >
-> Trạng thái tổng: **Đang thực hiện** — P0–P6 hoàn tất; còn P7 (UI/UX & roadmap).
+> Trạng thái tổng: **HOÀN TẤT (P0–P7, 81/81 task)** — bộ nghiên cứu đã nghiệm thu & khóa baseline; sẵn sàng thi công theo `ROADMAP_AND_BACKLOG.md`.
 
 ## Quy tắc bất biến (BẮT BUỘC)
 
@@ -117,13 +117,14 @@ Bằng chứng: `docs/PRODUCT_SPEC.md` (§1–§6).
 - [x] `ad2eec8a` Hoàn thiện Product Specification
 - [x] `96147156` Checkpoint P6 — Roadmap & push main
 
-### P7 — Bàn giao yêu cầu UI/UX và roadmap phát triển (6 task)
-- [ ] `0e19e3df` Xác định yêu cầu UX không áp đặt thiết kế
-- [ ] `17ba1cc1` Bàn giao UI/UX Requirements để chủ dự án tự thiết kế
-- [ ] `be8d2f08` Roadmap MVP và các giai đoạn mở rộng
-- [ ] `c5621830` Backlog phát triển có dependency
-- [ ] `26ea7907` Nghiệm thu bộ nghiên cứu và khóa baseline
-- [ ] `fc9ac5b9` Checkpoint P7 — Nghiệm thu cuối và push main
+### P7 — Bàn giao yêu cầu UI/UX và roadmap phát triển (6 task) — HOÀN TẤT
+Bằng chứng: `docs/UI_UX_REQUIREMENTS.md`, `docs/ROADMAP_AND_BACKLOG.md`, `docs/RESEARCH_ACCEPTANCE.md`.
+- [x] `0e19e3df` Xác định yêu cầu UX không áp đặt thiết kế
+- [x] `17ba1cc1` Bàn giao UI/UX Requirements để chủ dự án tự thiết kế
+- [x] `be8d2f08` Roadmap MVP và các giai đoạn mở rộng
+- [x] `c5621830` Backlog phát triển có dependency
+- [x] `26ea7907` Nghiệm thu bộ nghiên cứu và khóa baseline
+- [x] `fc9ac5b9` Checkpoint P7 — Nghiệm thu cuối và push main
 
 ## Cấu trúc tài liệu nghiên cứu
 ```
@@ -144,7 +145,10 @@ Bằng chứng: `docs/PRODUCT_SPEC.md` (§1–§6).
 │   ├── COMPARISON_REPORT.md            # đối chiếu Classic vs mới (P3)
 │   ├── ALGORITHM_REPORT.md             # phân tích thuật toán & luồng xử lý (P4)
 │   ├── ENGINE_SPEC.md                  # đặc tả engine độc lập (P5)
-│   └── PRODUCT_SPEC.md                 # đặc tả sản phẩm & nghiệm thu (P6)
+│   ├── PRODUCT_SPEC.md                 # đặc tả sản phẩm & nghiệm thu (P6)
+│   ├── UI_UX_REQUIREMENTS.md           # yêu cầu UI/UX (không áp đặt thiết kế) (P7)
+│   ├── ROADMAP_AND_BACKLOG.md          # roadmap MVP + backlog dependency (P7)
+│   └── RESEARCH_ACCEPTANCE.md          # nghiệm thu & khóa baseline (P7)
 └── sources/                      # (gitignore) clone read-only 2 repo
     ├── opencut-classic/
     └── opencut/

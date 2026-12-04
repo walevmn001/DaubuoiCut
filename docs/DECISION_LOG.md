@@ -35,3 +35,6 @@ Xác minh license thực tế (registry, 2026-12-04): **FFmpeg LGPL-2.1+** (mặ
 
 ## D-009 | 2026-12-04 | Phạm vi sản phẩm DaubuoiCut v1 (MVP target)
 Chốt phạm vi v1 (`PRODUCT_SPEC.md §1–§2`): Windows Desktop; personas U1–U4; MoSCoW F01–F14 (toàn bộ F01–F14 = **Must** ở mức cơ bản; scripting = Could; slip/slide/roll, SRT/ASS, HW encode = Should). Ngoài phạm vi v1: mobile, cloud collab, ASR auto-caption, motion graphics nâng cao. Lý do: tập trung lấp khoảng trống Classic (Transitions, effects, plugin, headless) trên nền engine P5. Hệ quả: P7 lập roadmap MVP + backlog có dependency.
+
+## D-010 | 2026-12-04 | Khóa baseline nghiên cứu (P0–P7)
+Chốt **khóa baseline** toàn chương trình nghiên cứu tại commit P7 (xem CP-P7): nguồn cố định Classic `cf5e79e9` / OpenCut `e6680107`; quyết định D-001..D-009; bộ tài liệu `docs/` (P0–P7). Lý do: chuyển từ nghiên cứu sang thi công; cần điểm mốc ổn định để bám. Hệ quả: mọi thay đổi sau là **thi công** theo `ROADMAP_AND_BACKLOG.md`; muốn đổi baseline phải tạo decision + checkpoint mới (không sửa lịch sử). Nghiệm thu: `RESEARCH_ACCEPTANCE.md`.
