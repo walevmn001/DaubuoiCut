@@ -34,3 +34,18 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `31d82e471f3a82f408b30e5d9d2082dc5f9aea0b` (đã xác minh).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime), Q-P0-4 (license).
 - **Web checkpoint API:** id `31529699-4202-4067-b4f4-ba4b8007c050` (201 Created).
+
+---
+
+## CP-P2 — Kiểm kê toàn bộ tính năng OpenCut mới
+- **Ngày:** 2026-12-04
+- **Phase:** P2 (`c83e5327-03fd-4c95-8992-51ff7be2be57`)
+- **Task hoàn thành (11/11):** `87bd5b8a`, `008bd116`, `72a07b76`, `4a38dd73`, `720fc3a2`, `5563accc`, `6cc5548c`, `41c94924`, `302166a8`, `b35f55af`, `cf8e2879`
+- **Kết quả / bằng chứng:**
+  - `docs/OPENCUT_NEW_FEATURE_CATALOG.md`: kiểm kê toàn bộ module/điểm vào OpenCut mới (nguồn `e6680107`): cấu trúc 130 file, toolchain moon/proto/bun/rust, web scaffold (TanStack Start + 56 shadcn UI), desktop GPUI (cửa sổ + 4 panel rỗng), api Elysia (`/`,`/health`,`/echo`), media chỉ có script setup FFmpeg.
+  - **Kết luận:** OpenCut mới tại SHA này là **bộ khung skeleton**; không có Rust core dùng chung (`Cargo.toml` members chỉ `apps/desktop`, `crates/*` comment-out); mọi tính năng biên tập + Editor API/plugins/MCP/headless/scripting/mobile ở dạng `planned`/`absent`.
+  - Quy kết: `changelog/0.1.0–0.3.0` mô tả **OpenCut Classic** (đã đối chiếu `rust/crates/{compositor,effects,gpu,masks,time}` chỉ có ở classic), không phải repo mới.
+- **Commit hash:** `f69c71db07688b4c7cf4cfee844252420458726d`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `f69c71db07688b4c7cf4cfee844252420458726d` (đã `git fetch` xác minh HEAD trùng origin/main).
+- **Web checkpoint API:** id `8c4d287d-680e-4706-a628-37bdb6b0ea9e` (201 Created). Ghi chú: trường `git_metadata` không được API lưu (trả `null`); commit hash đã ghi trong `summary`/`tests` và trong mục này. `next_task_id` = `2e4bb738` (P3-T1).
+- **Vấn đề tồn đọng:** Q-P0-1 (không chạy build), Q-P0-4 (license), Q-P0-5 (shallow); repo mới còn biến động.
