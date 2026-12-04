@@ -2,7 +2,7 @@
 
 > Mục tiêu: Nghiên cứu toàn diện OpenCut Classic & OpenCut (bản viết lại) để thiết kế engine độc lập cho phần mềm chỉnh sửa video Windows Desktop (mã nội bộ: **DaubuoiCut**).
 >
-> Trạng thái tổng: **Đang thực hiện** — P0–P5 hoàn tất; còn P6 (đặc tả sản phẩm) và P7 (UI/UX & roadmap).
+> Trạng thái tổng: **Đang thực hiện** — P0–P6 hoàn tất; còn P7 (UI/UX & roadmap).
 
 ## Quy tắc bất biến (BẮT BUỘC)
 
@@ -107,14 +107,15 @@ Bằng chứng: `docs/ENGINE_SPEC.md` (§0–§10 + Phụ lục A–C).
 - [x] `61f8f5b9` Hoàn thiện Independent Engine Specification
 - [x] `29efd89d` Checkpoint P5 — Roadmap & push main
 
-### P6 — Đặc tả sản phẩm và tiêu chí nghiệm thu (7 task)
-- [ ] `c00611c0` Phạm vi sản phẩm và nhóm người dùng
-- [ ] `48ef7927` Product Requirements & Feature Specification
-- [ ] `683a0a9b` Phi chức năng và hiệu năng
-- [ ] `c6fc75d0` Chiến lược kiểm thử và benchmark
-- [ ] `18ce5ccb` Rà soát license & kế hoạch sử dụng mã nguồn
-- [ ] `ad2eec8a` Hoàn thiện Product Specification
-- [ ] `96147156` Checkpoint P6 — Roadmap & push main
+### P6 — Đặc tả sản phẩm và tiêu chí nghiệm thu (7 task) — HOÀN TẤT
+Bằng chứng: `docs/PRODUCT_SPEC.md` (§1–§6).
+- [x] `c00611c0` Phạm vi sản phẩm và nhóm người dùng
+- [x] `48ef7927` Product Requirements & Feature Specification
+- [x] `683a0a9b` Phi chức năng và hiệu năng
+- [x] `c6fc75d0` Chiến lược kiểm thử và benchmark
+- [x] `18ce5ccb` Rà soát license & kế hoạch sử dụng mã nguồn
+- [x] `ad2eec8a` Hoàn thiện Product Specification
+- [x] `96147156` Checkpoint P6 — Roadmap & push main
 
 ### P7 — Bàn giao yêu cầu UI/UX và roadmap phát triển (6 task)
 - [ ] `0e19e3df` Xác định yêu cầu UX không áp đặt thiết kế
@@ -142,7 +143,8 @@ Bằng chứng: `docs/ENGINE_SPEC.md` (§0–§10 + Phụ lục A–C).
 │   ├── OPENCUT_NEW_FEATURE_CATALOG.md  # danh mục tính năng OpenCut mới (P2)
 │   ├── COMPARISON_REPORT.md            # đối chiếu Classic vs mới (P3)
 │   ├── ALGORITHM_REPORT.md             # phân tích thuật toán & luồng xử lý (P4)
-│   └── ENGINE_SPEC.md                  # đặc tả engine độc lập (P5)
+│   ├── ENGINE_SPEC.md                  # đặc tả engine độc lập (P5)
+│   └── PRODUCT_SPEC.md                 # đặc tả sản phẩm & nghiệm thu (P6)
 └── sources/                      # (gitignore) clone read-only 2 repo
     ├── opencut-classic/
     └── opencut/

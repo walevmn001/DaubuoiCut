@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (P5)
+Cập nhật lần cuối: 2026-12-04 (P6)
 
 ## Bảng trạng thái theo Phase
 
@@ -12,9 +12,9 @@ Cập nhật lần cuối: 2026-12-04 (P5)
 | P3 | Đối chiếu hai phiên bản | 7 | 7 | 0 | 0 |
 | P4 | Thuật toán & luồng xử lý | 16 | 16 | 0 | 0 |
 | P5 | Thiết kế engine độc lập | 11 | 11 | 0 | 0 |
-| P6 | Đặc tả sản phẩm | 7 | 0 | 0 | 7 |
+| P6 | Đặc tả sản phẩm | 7 | 7 | 0 | 0 |
 | P7 | UI/UX & roadmap | 6 | 0 | 0 | 6 |
-| **Tổng** | | **81** | **68** | **0** | **13** |
+| **Tổng** | | **81** | **75** | **0** | **6** |
 
 ## Chi tiết Task
 
@@ -115,7 +115,18 @@ Bằng chứng: `ENGINE_SPEC.md` (§0–§10 + Phụ lục A–C), kế thừa `
 | 61f8f5b9 | Hoàn thiện Independent Engine Specification | done_verified | Engine Spec §10 (ma trận phụ thuộc, Engine API, truy vết task) |
 | 29efd89d | Checkpoint P5 | done_verified | `CHECKPOINT_LOG.md` CP-P5 |
 
-### P6 — Product spec (0/7) — chưa bắt đầu
+### P6 — Product spec (7/7) — HOÀN TẤT
+Bằng chứng: `PRODUCT_SPEC.md` (§1–§6). Giải quyết **Q-P0-4** (license đã xác minh: FFmpeg LGPL-2.1+, SoundTouch LGPL-2.1, mediabunny MPL-2.0).
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| c00611c0 | Phạm vi sản phẩm & nhóm người dùng | done_verified | Product Spec §1 (U1–U4, in/out-scope, khác biệt) |
+| 48ef7927 | Product Requirements & Feature Specification | done_verified | Product Spec §2 (MoSCoW F01–F14, user stories) |
+| 683a0a9b | Phi chức năng & hiệu năng | done_verified | Product Spec §3 (P-01..P-08, ổn định, tài nguyên) |
+| c6fc75d0 | Chiến lược kiểm thử & benchmark | done_verified | Product Spec §4 (unit→E2E, golden, perf, DoD) |
+| 18ce5ccb | Rà soát license & kế hoạch mã nguồn | done_verified | Product Spec §5 (xác minh registry; kế hoạch LGPL/tránh GPL) |
+| ad2eec8a | Hoàn thiện Product Specification | done_verified | Product Spec §6 (truy vết task, ma trận nghiệm thu) |
+| 96147156 | Checkpoint P6 | done_verified | `CHECKPOINT_LOG.md` CP-P6 |
+
 ### P7 — UI/UX & roadmap (0/6) — chưa bắt đầu
 
 ## Ghi chú
