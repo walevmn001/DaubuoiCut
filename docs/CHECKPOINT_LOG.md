@@ -14,7 +14,7 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
   - Cố định phiên bản: Classic `cf5e79e919144200294fb9fed22a222592a0aeea`; OpenCut `e668010778568641babef2cc40be4703ae6916d6`.
   - Tài liệu: `P0_REPOSITORY_AUDIT.md`, `DEPENDENCIES_AND_LICENSES.md`, `MODULE_MAP.md`, `BUILD_AND_RUN.md`, `MASTER_ROADMAP.md`, `PROGRESS.md`, `DECISION_LOG.md`, `OPEN_QUESTIONS.md`.
   - Hệ thống checkpoint đã thiết lập (local + API).
-- **Commit hash:** `__PENDING__`
+- **Commit hash (P0 content):** `bb9af78c517651a9fd37f964f7c7aeef96667cd1`
 - **Push:** `__PENDING__`
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy thử full build), Q-P0-2 (đích push), Q-P0-3, Q-P0-4, Q-P0-5.
 - **Checkpoint API:** sẽ tạo sau khi chốt đích push.
