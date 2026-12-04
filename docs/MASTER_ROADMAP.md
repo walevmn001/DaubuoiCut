@@ -74,23 +74,24 @@
 - [x] `9e3e8787` Hoàn thiện báo cáo so sánh
 - [x] `688699a7` Checkpoint P3 — Roadmap & push main
 
-### P4 — Phân tích thuật toán và luồng xử lý chuyên sâu (16 task)
-- [ ] `f5c20ec3` Timebase, frame rate và timecode
-- [ ] `d8c6c88a` Timeline và Clip Operations
-- [ ] `c018103d` Project State, serialization và recovery
-- [ ] `8555cb47` Media ingest, metadata và thumbnail
-- [ ] `dbc96969` Video decode, transform và compositing
-- [ ] `9f69fdaf` Audio Engine
-- [ ] `8fbff479` Keyframe và interpolation
-- [ ] `55878074` Effects và Transitions
-- [ ] `24681548` Preview và playback scheduling
-- [ ] `7242159e` Render và Export pipeline
-- [ ] `3a9d0ed7` Undo/Redo và command history
-- [ ] `c205f905` Plugin API, scripting và automation
-- [ ] `27ea11d3` Pseudocode và sơ đồ thuật toán trọng yếu
-- [ ] `2093b5d4` Bộ test case thuật toán
-- [ ] `1e98b933` Hoàn thiện báo cáo thuật toán
-- [ ] `61873de7` Checkpoint P4 — Roadmap & push main
+### P4 — Phân tích thuật toán và luồng xử lý chuyên sâu (16 task) — HOÀN TẤT
+Bằng chứng: `docs/ALGORITHM_REPORT.md` (§1–§15).
+- [x] `f5c20ec3` Timebase, frame rate và timecode
+- [x] `d8c6c88a` Timeline và Clip Operations
+- [x] `c018103d` Project State, serialization và recovery
+- [x] `8555cb47` Media ingest, metadata và thumbnail
+- [x] `dbc96969` Video decode, transform và compositing
+- [x] `9f69fdaf` Audio Engine
+- [x] `8fbff479` Keyframe và interpolation
+- [x] `55878074` Effects và Transitions
+- [x] `24681548` Preview và playback scheduling
+- [x] `7242159e` Render và Export pipeline
+- [x] `3a9d0ed7` Undo/Redo và command history
+- [x] `c205f905` Plugin API, scripting và automation
+- [x] `27ea11d3` Pseudocode và sơ đồ thuật toán trọng yếu
+- [x] `2093b5d4` Bộ test case thuật toán
+- [x] `1e98b933` Hoàn thiện báo cáo thuật toán
+- [x] `61873de7` Checkpoint P4 — Roadmap & push main
 
 ### P5 — Thiết kế engine độc lập cho sản phẩm riêng (11 task)
 - [ ] `d987ebc4` Ranh giới module & kiến trúc tổng thể
@@ -138,7 +139,8 @@
 │   ├── BUILD_AND_RUN.md
 │   ├── CLASSIC_FEATURE_CATALOG.md      # danh mục tính năng OpenCut Classic (P1)
 │   ├── OPENCUT_NEW_FEATURE_CATALOG.md  # danh mục tính năng OpenCut mới (P2)
-│   └── COMPARISON_REPORT.md            # đối chiếu Classic vs mới (P3)
+│   ├── COMPARISON_REPORT.md            # đối chiếu Classic vs mới (P3)
+│   └── ALGORITHM_REPORT.md             # phân tích thuật toán & luồng xử lý (P4)
 └── sources/                      # (gitignore) clone read-only 2 repo
     ├── opencut-classic/
     └── opencut/

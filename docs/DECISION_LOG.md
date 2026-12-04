@@ -16,3 +16,12 @@ Lý do: bảo mật (security policy của project). Hệ quả: `ai-context.jso
 
 ## D-005 | 2026-12-04 | Push checkpoint thẳng vào branch `main`
 Project yêu cầu "commit và PUSH lên branch `main`" sau mỗi Phase. Repo: remote `origin` = `walevmn001/DaubuoiCut`. Chủ dự án đã **xác nhận chọn push thẳng vào `main`**. Hệ quả: mỗi checkpoint push `HEAD:main`; xác minh `HEAD == origin/main` sau push. (Lưu ý: đây là quyết định có chủ đích của chủ dự án, trái với khuyến nghị an toàn chung về push trực tiếp `main`.)
+
+## D-006 | 2026-12-04 | Kế thừa baseline kỹ thuật của Classic cho DaubuoiCut (từ phân tích P4)
+Sau khi phân tích thuật toán (`ALGORITHM_REPORT.md`), chốt baseline engine sẽ thiết kế ở P5 dựa trên:
+(a) timebase **tick nguyên** (`MediaTime(i64)`, 120 000 tick/s) + `FrameRate` hữu tỉ;
+(b) data model **SceneTracks 3 tầng** + element `trimStart/trimEnd/startTime/duration`;
+(c) **Command pattern** + batch + snapshot + preview overlay + ripple tuỳ chọn;
+(d) pipeline render **descriptor frame → GPU compositor + texture cache**;
+(e) **keyframe đa dạng** (segment/tangent/extrapolation, giải bezier binary-search 20 vòng).
+Lý do: đây là các thành phần đã được kiểm chứng trong Classic và tất định, phù hợp làm nền. Hệ quả: các khoảng trống (Transitions, Plugin API/Scripting, effects phong phú, headless/CLI) sẽ do DaubuoiCut tự thiết kế — đưa vào `ENGINE_SPEC.md` (P5).

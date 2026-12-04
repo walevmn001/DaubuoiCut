@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (P3)
+Cập nhật lần cuối: 2026-12-04 (P4)
 
 ## Bảng trạng thái theo Phase
 
@@ -10,11 +10,11 @@ Cập nhật lần cuối: 2026-12-04 (P3)
 | P1 | Tính năng OpenCut Classic | 16 | 16 | 0 | 0 |
 | P2 | Tính năng OpenCut mới | 11 | 11 | 0 | 0 |
 | P3 | Đối chiếu hai phiên bản | 7 | 7 | 0 | 0 |
-| P4 | Thuật toán & luồng xử lý | 16 | 0 | 0 | 16 |
+| P4 | Thuật toán & luồng xử lý | 16 | 16 | 0 | 0 |
 | P5 | Thiết kế engine độc lập | 11 | 0 | 0 | 11 |
 | P6 | Đặc tả sản phẩm | 7 | 0 | 0 | 7 |
 | P7 | UI/UX & roadmap | 6 | 0 | 0 | 6 |
-| **Tổng** | | **81** | **41** | **0** | **40** |
+| **Tổng** | | **81** | **57** | **0** | **24** |
 
 ## Chi tiết Task
 
@@ -78,7 +78,27 @@ Bằng chứng: `COMPARISON_REPORT.md` (taxonomy F01–F14, ma trận, thay đ�
 | 9e3e8787 | Hoàn thiện báo cáo so sánh | done_verified | `COMPARISON_REPORT.md §6` |
 | 688699a7 | Checkpoint P3 | done_verified | `CHECKPOINT_LOG.md` CP-P3 |
 
-### P4 — Thuật toán (0/16) — chưa bắt đầu
+### P4 — Thuật toán & luồng xử lý (16/16) — HOÀN TẤT
+Bằng chứng: `ALGORITHM_REPORT.md` (§1–§15), dựa trên mã nguồn Classic (`cf5e79e9`).
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| f5c20ec3 | Timebase, frame rate và timecode | done_verified | Report §1 (`media_time.rs`, `frame_rate.rs`, `timecode.rs`) |
+| d8c6c88a | Timeline và Clip Operations | done_verified | Report §2 (`timeline/types`, split/overlap/snap/group-move) |
+| c018103d | Project State, serialization và recovery | done_verified | Report §3 (`storage/service`, migrations, save-manager) |
+| 8555cb47 | Media ingest, metadata và thumbnail | done_verified | Report §4 (`media/processing`, `media/mediabunny`) |
+| dbc96969 | Video decode, transform và compositing | done_verified | Report §5 (`resolve`, `scene-builder`, `compositor/frame-descriptor`) |
+| 9f69fdaf | Audio Engine | done_verified | Report §6 (`audio-manager`, `retime/audio-stretch`) |
+| 8fbff479 | Keyframe và interpolation | done_verified | Report §7 (`animation/*`, bezier 20 vòng) |
+| 55878074 | Effects và Transitions | done_verified | Report §8 (`effects/*`; xác nhận thiếu Transitions) |
+| 24681548 | Preview và playback scheduling | done_verified | Report §9 (`playback-manager`) |
+| 7242159e | Render và Export pipeline | done_verified | Report §10 (`scene-exporter`, mediabunny) |
+| 3a9d0ed7 | Undo/Redo và command history | done_verified | Report §11 (`commands/*`, ripple) |
+| c205f905 | Plugin API, scripting và automation | done_verified | Report §12 (không tồn tại — khoảng trống) |
+| 27ea11d3 | Pseudocode và sơ đồ thuật toán trọng yếu | done_verified | Report §13 (mermaid + pseudocode) |
+| 2093b5d4 | Bộ test case thuật toán | done_verified | Report §14 (TB/CL/OV/SN/KF/AU/EF/EX/MG/CM/RP) |
+| 1e98b933 | Hoàn thiện báo cáo thuật toán | done_verified | `ALGORITHM_REPORT.md` |
+| 61873de7 | Checkpoint P4 | done_verified | `CHECKPOINT_LOG.md` CP-P4 |
+
 ### P5 — Engine spec (0/11) — chưa bắt đầu
 ### P6 — Product spec (0/7) — chưa bắt đầu
 ### P7 — UI/UX & roadmap (0/6) — chưa bắt đầu
