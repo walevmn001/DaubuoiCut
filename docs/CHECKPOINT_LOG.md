@@ -134,3 +134,20 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `381c657a2cd6b05a25c8231b006f3f84e7e21cf7` (đã `git fetch` xác minh HEAD trùng origin/main).
 - **Web checkpoint API:** id `3263ac68-4576-4e96-bf38-bd2cb1819e7e` (201 Created). `next_task_id` = `0e19e3df` (P7-T1).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime); Q-P0-5 (shallow clone). **Q-P0-4 đã đóng.**
+
+---
+
+## CP-P7 — Bàn giao UI/UX, roadmap & nghiệm thu cuối (KHÓA BASELINE)
+- **Ngày:** 2026-12-04
+- **Phase:** P7 (`54ea88af-da31-4746-8844-f9fcd57bc73f`) — **Phase cuối**
+- **Task hoàn thành (6/6):** `0e19e3df`, `17ba1cc1`, `be8d2f08`, `c5621830`, `26ea7907`, `fc9ac5b9`
+- **Kết quả / bằng chứng:**
+  - `docs/UI_UX_REQUIREMENTS.md`: **yêu cầu UX không áp đặt thiết kế** — 10 nguyên tắc UX, kiến trúc thông tin 7 vùng, 8 workflow, trạng thái/phản hồi, hợp đồng UI↔Engine, checklist bàn giao, ranh giới design được/không.
+  - `docs/ROADMAP_AND_BACKLOG.md`: mốc **M0–M8** (MVP = M0–M6), giai đoạn v1.1–v2.x; backlog **BL-001..BL-035** có dependency + đồ thị mermaid + đường găng.
+  - `docs/RESEARCH_ACCEPTANCE.md`: nghiệm thu P0–P7, đối chiếu **9 quy tắc bất biến** (tất cả ĐẠT), **khóa baseline**, trạng thái câu hỏi mở, bàn giao.
+- **Quyết định:** D-010 (khóa baseline nghiên cứu).
+- **Tổng kết chương trình:** **81/81 task `done_verified`** (P0–P7); toàn bộ push `main` đã xác minh.
+- **Commit hash:** `00e0e55f334a402db4eedb049b43a9e499b1329b`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `00e0e55f334a402db4eedb049b43a9e499b1329b` (đã `git fetch` xác minh HEAD trùng origin/main).
+- **Web checkpoint API:** id `45d5547d-8286-4d09-937d-ebcb656a55c7` (201 Created). `next_task_id` = `null` (hết task).
+- **Vấn đề tồn đọng:** Q-P0-1 (phân tích tĩnh, chưa chạy runtime — chấp nhận với chương trình nghiên cứu); Q-P0-5 (shallow clone). **Trạng thái cuối: ✅ NGHIỆM THU ĐẠT — BASELINE KHÓA.**
