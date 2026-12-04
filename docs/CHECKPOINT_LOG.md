@@ -65,3 +65,29 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `1fa85d32396513286d22ae28daf6d04d3b905196` (đã `git fetch` xác minh).
 - **Web checkpoint API:** id `9e79d328-ddcb-49f1-87f5-b738eb37ce2b` (201 Created). `next_task_id` = `f5c20ec3` (P4-T1).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime), Q-P0-4 (license).
+
+---
+
+## CP-P4 — Phân tích thuật toán và luồng xử lý chuyên sâu
+- **Ngày:** 2026-12-04
+- **Phase:** P4 (`90c2ce4d-65f3-499f-8b61-03c5381e3e08`)
+- **Task hoàn thành (16/16):** `f5c20ec3`, `d8c6c88a`, `c018103d`, `8555cb47`, `dbc96969`, `9f69fdaf`, `8fbff479`, `55878074`, `24681548`, `7242159e`, `3a9d0ed7`, `c205f905`, `27ea11d3`, `2093b5d4`, `1e98b933`, `61873de7`
+- **Kết quả / bằng chứng** (`docs/ALGORITHM_REPORT.md`):
+  - §1 Timebase: `MediaTime(i64)` + `TICKS_PER_SECOND=120000`; `FrameRate` hữu tỉ, `ticks_per_frame=120000·den/num` (30fps→4000, 23.976→5005); làm tròn frame bằng integer math; 4 format timecode.
+  - §2 Timeline: `SceneTracks{overlay,main,audio}`; split dựa `trimStart/trimEnd` + retime; overlap check; snap 10px→tick; group-move (existing/newTracks, chặn trộn audio+video).
+  - §3 Storage: IndexedDB + OPFS; migration **v0→v31** additive-only; autosave debounce 800ms; bảo vệ entry hỏng.
+  - §4 Ingest: mediabunny probe (duration/size/fps/hasAudio/codec/canDecode) + thumbnail frame đầu; waveform peak/RMS buckets.
+  - §5 Render: render tree → resolve → `FrameDescriptor` (items+textures) → wasm GPU compositor với texture cache content-hash; fit containScale; wgpu shaders layer/blend/mask.
+  - §6 Audio: lookahead 2s + interval 500ms; latency compensation (≤0.25s) + resync sau 5 drop; volume automation qua GainNode; retime giữ cao độ bằng soundtouchjs.
+  - §7 Keyframe: scalar/discrete; segment step/linear/bezier; tangent + extrapolation; giải bezier binary-search 20 vòng; tách de Casteljau.
+  - §8 Effects: pass-shader + registry; blur đa pass (iterations≤8, chuẩn hoá theo 1920×1080). **Transitions: KHÔNG có** (chỉ CSS).
+  - §9 Playback: wall-clock + rAF + làm tròn frame; reconcile khi timeline đổi.
+  - §10 Export: mediabunny `CanvasSource`(vp9/avc)+`AudioBufferSource`(opus/aac, fallback); `frameCount=floor(duration/ticksPerFrame)`; hỗ trợ cancel.
+  - §11 Command: `execute/undo/redo`, batch, snapshot, preview overlay, ripple (interval subtraction).
+  - §12 Plugin/Scripting/automation: **không tồn tại** → khoảng trống.
+  - §13 pseudocode + 3 sơ đồ mermaid; §14 bộ test (11 nhóm); §15 kết luận & hàm ý DaubuoiCut.
+- **Quyết định:** D-006 (baseline kỹ thuật kế thừa Classic cho DaubuoiCut).
+- **Commit hash:** `5a6d36159bac8a61b4a2222847e295b2e2215b50`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `5a6d36159bac8a61b4a2222847e295b2e2215b50` (đã `git fetch` xác minh HEAD trùng origin/main).
+- **Web checkpoint API:** id `2ee55557-67d4-460b-9a30-87b8577caf89` (201 Created). `next_task_id` = `d987ebc4` (P5-T1).
+- **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime); Q-P0-4 (license, xử lý P6). Đã xác nhận các khoảng trống: Transitions, Plugin API/Scripting, effects phong phú, headless/CLI.
