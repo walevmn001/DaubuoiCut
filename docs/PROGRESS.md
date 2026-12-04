@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (P2)
+Cập nhật lần cuối: 2026-12-04 (P3)
 
 ## Bảng trạng thái theo Phase
 
@@ -9,12 +9,12 @@ Cập nhật lần cuối: 2026-12-04 (P2)
 | P0 | Khởi tạo & kiểm toán 2 repo | 7 | 7 | 0 | 0 |
 | P1 | Tính năng OpenCut Classic | 16 | 16 | 0 | 0 |
 | P2 | Tính năng OpenCut mới | 11 | 11 | 0 | 0 |
-| P3 | Đối chiếu hai phiên bản | 7 | 0 | 0 | 7 |
+| P3 | Đối chiếu hai phiên bản | 7 | 7 | 0 | 0 |
 | P4 | Thuật toán & luồng xử lý | 16 | 0 | 0 | 16 |
 | P5 | Thiết kế engine độc lập | 11 | 0 | 0 | 11 |
 | P6 | Đặc tả sản phẩm | 7 | 0 | 0 | 7 |
 | P7 | UI/UX & roadmap | 6 | 0 | 0 | 6 |
-| **Tổng** | | **81** | **34** | **0** | **47** |
+| **Tổng** | | **81** | **41** | **0** | **40** |
 
 ## Chi tiết Task
 
@@ -66,7 +66,18 @@ Tất cả 11 task hoàn thành với bằng chứng trong `OPENCUT_NEW_FEATURE_
 | b35f55af | Hoàn thiện danh mục OpenCut mới | done_verified | `OPENCUT_NEW_FEATURE_CATALOG.md` |
 | cf8e2879 | Checkpoint P2 | done_verified | `CHECKPOINT_LOG.md` CP-P2 |
 
-### P3 — Đối chiếu (0/7) — chưa bắt đầu
+### P3 — Đối chiếu hai phiên bản (7/7) — HOÀN TẤT
+Bằng chứng: `COMPARISON_REPORT.md` (taxonomy F01–F14, ma trận, thay đổi kiến trúc/data model, khoảng trống, đề xuất kỹ thuật).
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| 2e4bb738 | Chuẩn hóa taxonomy hai phiên bản | done_verified | `COMPARISON_REPORT.md §1` (F01–F14) |
+| 7a81dd27 | Ma trận tính năng hai phiên bản | done_verified | `COMPARISON_REPORT.md §2` |
+| 5039f4fb | Phân tích thay đổi kiến trúc & data model | done_verified | `COMPARISON_REPORT.md §3` |
+| 398384b5 | Xác định thiếu/mới/thay đổi | done_verified | `COMPARISON_REPORT.md §4` |
+| 66021933 | Đề xuất lựa chọn kỹ thuật | done_verified | `COMPARISON_REPORT.md §5` |
+| 9e3e8787 | Hoàn thiện báo cáo so sánh | done_verified | `COMPARISON_REPORT.md §6` |
+| 688699a7 | Checkpoint P3 | done_verified | `CHECKPOINT_LOG.md` CP-P3 |
+
 ### P4 — Thuật toán (0/16) — chưa bắt đầu
 ### P5 — Engine spec (0/11) — chưa bắt đầu
 ### P6 — Product spec (0/7) — chưa bắt đầu

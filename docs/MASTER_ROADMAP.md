@@ -66,13 +66,13 @@
 - [x] `cf8e2879` Checkpoint P2 — Roadmap & push main
 
 ### P3 — Đối chiếu Classic và OpenCut mới (7 task)
-- [ ] `2e4bb738` Chuẩn hóa taxonomy tính năng hai phiên bản
-- [ ] `7a81dd27` Ma trận tính năng hai phiên bản
-- [ ] `5039f4fb` Phân tích thay đổi kiến trúc & data model
-- [ ] `398384b5` Xác định tính năng thiếu, mới và thay đổi
-- [ ] `66021933` Đề xuất lựa chọn kỹ thuật cho sản phẩm riêng
-- [ ] `9e3e8787` Hoàn thiện báo cáo so sánh
-- [ ] `688699a7` Checkpoint P3 — Roadmap & push main
+- [x] `2e4bb738` Chuẩn hóa taxonomy tính năng hai phiên bản
+- [x] `7a81dd27` Ma trận tính năng hai phiên bản
+- [x] `5039f4fb` Phân tích thay đổi kiến trúc & data model
+- [x] `398384b5` Xác định tính năng thiếu, mới và thay đổi
+- [x] `66021933` Đề xuất lựa chọn kỹ thuật cho sản phẩm riêng
+- [x] `9e3e8787` Hoàn thiện báo cáo so sánh
+- [x] `688699a7` Checkpoint P3 — Roadmap & push main
 
 ### P4 — Phân tích thuật toán và luồng xử lý chuyên sâu (16 task)
 - [ ] `f5c20ec3` Timebase, frame rate và timecode
@@ -137,7 +137,8 @@
 │   ├── MODULE_MAP.md
 │   ├── BUILD_AND_RUN.md
 │   ├── CLASSIC_FEATURE_CATALOG.md      # danh mục tính năng OpenCut Classic (P1)
-│   └── OPENCUT_NEW_FEATURE_CATALOG.md  # danh mục tính năng OpenCut mới (P2)
+│   ├── OPENCUT_NEW_FEATURE_CATALOG.md  # danh mục tính năng OpenCut mới (P2)
+│   └── COMPARISON_REPORT.md            # đối chiếu Classic vs mới (P3)
 └── sources/                      # (gitignore) clone read-only 2 repo
     ├── opencut-classic/
     └── opencut/
