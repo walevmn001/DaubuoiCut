@@ -169,7 +169,7 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
     - `cargo run -p dc-probes --bin probe_avsync` → **RESULT: PASS** (beep phát hiện `[0.5, 1.5]` s khớp kỳ vọng, **A/V offset 0.0 ms** < 50 ms; `nb_read_frames` 60 == `frame_count` 60).
     - `cargo run -p dc-probes --features gpu --bin probe_gpu` → **`NO_ADAPTER` (exit 3)** — ghi nhận **trung thực**: sandbox không có adapter wgpu; render thật cần máy Windows có GPU.
   - **Sửa lỗi trong quá trình:** (1) escape dấu phẩy trong biểu thức `aevalsrc` của FFmpeg filtergraph; (2) cải tiến `detect_energy_events` dùng bao hình theo khối (~10 ms) để phát hiện bíp sine 1 kHz; (3) cập nhật type alias wgpu 24 (`TexelCopy*`) hết cảnh báo deprecated.
-- **Commit hash:** `__KH_HASH__`
-- **Push:** ✅ THÀNH CÔNG — `origin/main` = `__KH_HASH__` (đã `git fetch` xác minh HEAD trùng origin/main).
-- **Web checkpoint API:** id `__KH_WEB_ID__`.
+- **Commit hash:** `3f13fed1e792ea519f2926407d6f1dbbecccea26`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `3f13fed1e792ea519f2926407d6f1dbbecccea26` (đã `git fetch` xác minh HEAD trùng origin/main).
+- **Web checkpoint API:** id `ad08c6ed-af81-46b9-90c4-a20acbd327f4` (201 Created); report id `42df9dec-9934-4d25-83c3-2af99f065e12`. `next_task_id` = `2341ef59` (t922 — Project Engine, phase pos 9).
 - **Vấn đề tồn đọng:** T919 GPU chỉ kiểm chứng ở mức "không có adapter" (sandbox) — cần xác minh render thật trên máy tham chiếu Windows; các crate engine còn lại (dc-project, dc-timeline, dc-media, dc-video, dc-render, ...) thuộc các phase sau.
