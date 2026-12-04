@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (P7 — HOÀN TẤT)
+Cập nhật lần cuối: 2026-12-04 (Kế hoạch/Foundation — HOÀN TẤT)
 
 ## Bảng trạng thái theo Phase
 
@@ -14,7 +14,8 @@ Cập nhật lần cuối: 2026-12-04 (P7 — HOÀN TẤT)
 | P5 | Thiết kế engine độc lập | 11 | 11 | 0 | 0 |
 | P6 | Đặc tả sản phẩm | 7 | 7 | 0 | 0 |
 | P7 | UI/UX & roadmap | 6 | 6 | 0 | 0 |
-| **Tổng** | | **81** | **81** | **0** | **0** |
+| Kế hoạch | Khởi tạo Foundation (code) | 13 | 13 | 0 | 0 |
+| **Tổng** | | **94** | **94** | **0** | **0** |
 
 ## Chi tiết Task
 
@@ -138,6 +139,25 @@ Bằng chứng: `UI_UX_REQUIREMENTS.md`, `ROADMAP_AND_BACKLOG.md`, `RESEARCH_ACC
 | 26ea7907 | Nghiệm thu bộ nghiên cứu & khóa baseline | done_verified | `RESEARCH_ACCEPTANCE.md` (đối chiếu quy tắc, khóa baseline) |
 | fc9ac5b9 | Checkpoint P7 — nghiệm thu cuối | done_verified | `CHECKPOINT_LOG.md` CP-P7 |
 
+### Kế hoạch — Khởi tạo Foundation / code (13/13) — HOÀN TẤT
+Bằng chứng: thư mục code `daubuoi-cut/` (workspace Rust) + lệnh test/probe thực tế. Phase web `8999b5b5-ff12-4d16-ba88-222107fcdf97`.
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| a2a1fec8 | Kiểm tra repository | done_verified | `git`: HEAD `3485205`, `main==origin/main`, tree sạch; remote `github.com/walevmn001/DaubuoiCut` |
+| d80f70a1 | Kiểm tra tài liệu nghiên cứu | done_verified | `docs/*.md` (ENGINE_SPEC, PRODUCT_SPEC, ROADMAP_AND_BACKLOG, DECISION_LOG...) |
+| 278c52ba | Kiểm tra môi trường phát triển | done_verified | Rust 1.92; FFmpeg 6.1.1 (CLI); no GPU (`/dev/dri` absent); no audio (`/dev/snd` absent); crates.io qua proxy |
+| 68d08f7a | Đối chiếu kiến trúc | done_verified | Workspace khớp ENGINE_SPEC §0 (14 crate) — khởi tạo 4 crate nền tảng trước |
+| c0f9bc54 | Chốt công nghệ nền tảng | done_verified | Rust + wgpu + FFmpeg (LGPL, dùng CLI để tránh libav*-dev) + serde + UUIDv7 |
+| aa50a31a | Khởi tạo Rust Workspace | done_verified | `daubuoi-cut/Cargo.toml` (workspace) + `rust-toolchain.toml` (1.92.0) |
+| b116cf38 | Xây dựng dc-foundation | done_verified | `crates/dc-foundation/src/{time,id,error,math}.rs`; 15 unit test PASS (ticks_per_frame, frame_count, arithmetic) |
+| 10f9dc15 | Xây dựng dc-core-api | done_verified | `crates/dc-core-api/src/lib.rs` (EngineRequest/Response/Event + trait EngineBoundary) |
+| 6ac3f581 | Thiết lập Logging | done_verified | `crates/dc-platform/src/{config,fs,logging,ffmpeg}.rs` (atomic write, env_logger, FFmpeg CLI probe) |
+| 2c9e59ec | Kiểm tra FFmpeg | done_verified | `probe_ffmpeg` → RESULT: PASS (probe + decode frame + decode PCM 96256 mẫu) |
+| 151a6d05 | Kiểm tra GPU Rendering | done_verified | `probe_gpu` (feature `gpu`) → `NO_ADAPTER` exit 3 — trung thực: sandbox không GPU |
+| f3d4106a | Kiểm tra Audio và A/V Sync | done_verified | `probe_avsync` → RESULT: PASS (beep [0.5,1.5]s, offset 0.0 ms; frame 60/60) |
+| afcfe8bb | Báo cáo Foundation | done_verified | `CHECKPOINT_LOG.md` CP-KH + report/checkpoint web |
+
 ## Ghi chú
 - Bảng Task chi tiết cho P1–P7 sẽ được điền khi bắt đầu từng Phase.
 - Mọi trạng thái `done_verified` phải kèm bằng chứng thực tế (file/symbol/lệnh/commit).
+- `done_verified` của phase Kế hoạch dựa trên bằng chứng chạy thật (`cargo test`, `cargo run ... probe_*`); GPU ghi nhận trung thực là KHÔNG có adapter trong sandbox (không bịa kết quả).

@@ -1,0 +1,9 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock.orig
+
+# Local scratch / probe outputs
+/probe-out/
+*.pcm
+*.raw

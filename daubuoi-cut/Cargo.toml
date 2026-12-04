@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dc-foundation",
+    "crates/dc-core-api",
+    "crates/dc-platform",
+    "crates/dc-probes",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+authors = ["DaubuoiCut"]
+repository = "https://github.com/walevmn001/DaubuoiCut"
+
+[workspace.dependencies]
+dc-foundation = { path = "crates/dc-foundation" }
+dc-core-api = { path = "crates/dc-core-api" }
+dc-platform = { path = "crates/dc-platform" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v7", "serde"] }
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

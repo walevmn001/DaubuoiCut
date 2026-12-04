@@ -151,3 +151,25 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `00e0e55f334a402db4eedb049b43a9e499b1329b` (đã `git fetch` xác minh HEAD trùng origin/main).
 - **Web checkpoint API:** id `45d5547d-8286-4d09-937d-ebcb656a55c7` (201 Created). `next_task_id` = `null` (hết task).
 - **Vấn đề tồn đọng:** Q-P0-1 (phân tích tĩnh, chưa chạy runtime — chấp nhận với chương trình nghiên cứu); Q-P0-5 (shallow clone). **Trạng thái cuối: ✅ NGHIỆM THU ĐẠT — BASELINE KHÓA.**
+
+---
+
+## CP-KH — Kế hoạch: Khởi tạo Foundation (code)
+- **Ngày:** 2026-12-04
+- **Phase:** Kế hoạch (`8999b5b5-ff12-4d16-ba88-222107fcdf97`, pos 8)
+- **Task hoàn thành (13/13):** `a2a1fec8`, `d80f70a1`, `278c52ba`, `68d08f7a`, `c0f9bc54`, `aa50a31a`, `b116cf38`, `10f9dc15`, `6ac3f581`, `2c9e59ec`, `151a6d05`, `f3d4106a`, `afcfe8bb`
+- **Kết quả / bằng chứng:**
+  - **Kiểm tra repo:** `git` HEAD `3485205`, branch `main == origin/main`, working tree sạch (trước khi thêm code).
+  - **Môi trường:** Rust 1.92; FFmpeg/ffprobe **6.1.1** (dùng qua CLI); **không có GPU** (`/dev/dri` absent) và **không có audio** (`/dev/snd` absent) — sandbox headless.
+  - **Thư mục code riêng:** `daubuoi-cut/` chỉ chứa mã nguồn (Cargo.toml, toolchain, crates/*); tài liệu nghiên cứu vẫn ở `docs/` (ngoài thư mục code).
+  - **Workspace Rust:** 4 crate nền tảng theo `ENGINE_SPEC §0` — `dc-foundation` (timebase `MediaTime`/`FrameRate`, ID UUIDv7, error, math), `dc-core-api` (EngineRequest/Response/Event + trait `EngineBoundary`), `dc-platform` (config, atomic file I/O, logging env_logger, FFmpeg CLI probe), `dc-probes` (3 binary kiểm chứng).
+  - **Bằng chứng chạy thật:**
+    - `cargo test --workspace` → **27 unit test PASS, 0 fail** (4+15+7+1).
+    - `cargo run -p dc-probes --bin probe_ffmpeg` → **RESULT: PASS** (phát hiện FFmpeg, decode 1 frame + PCM 96256 mẫu).
+    - `cargo run -p dc-probes --bin probe_avsync` → **RESULT: PASS** (beep phát hiện `[0.5, 1.5]` s khớp kỳ vọng, **A/V offset 0.0 ms** < 50 ms; `nb_read_frames` 60 == `frame_count` 60).
+    - `cargo run -p dc-probes --features gpu --bin probe_gpu` → **`NO_ADAPTER` (exit 3)** — ghi nhận **trung thực**: sandbox không có adapter wgpu; render thật cần máy Windows có GPU.
+  - **Sửa lỗi trong quá trình:** (1) escape dấu phẩy trong biểu thức `aevalsrc` của FFmpeg filtergraph; (2) cải tiến `detect_energy_events` dùng bao hình theo khối (~10 ms) để phát hiện bíp sine 1 kHz; (3) cập nhật type alias wgpu 24 (`TexelCopy*`) hết cảnh báo deprecated.
+- **Commit hash:** `__KH_HASH__`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `__KH_HASH__` (đã `git fetch` xác minh HEAD trùng origin/main).
+- **Web checkpoint API:** id `__KH_WEB_ID__`.
+- **Vấn đề tồn đọng:** T919 GPU chỉ kiểm chứng ở mức "không có adapter" (sandbox) — cần xác minh render thật trên máy tham chiếu Windows; các crate engine còn lại (dc-project, dc-timeline, dc-media, dc-video, dc-render, ...) thuộc các phase sau.

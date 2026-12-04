@@ -1,0 +1,35 @@
+[package]
+name = "dc-probes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "DaubuoiCut integration probes: FFmpeg, GPU (wgpu), Audio/A-V sync"
+
+[dependencies]
+dc-foundation = { workspace = true }
+dc-core-api = { workspace = true }
+dc-platform = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+env_logger = { workspace = true }
+wgpu = { version = "24", optional = true }
+pollster = { version = "0.4", optional = true }
+
+[features]
+default = []
+# Backend GPU (nặng) — bật khi muốn chạy `probe_gpu`.
+gpu = ["dep:wgpu", "dep:pollster"]
+
+[[bin]]
+name = "probe_ffmpeg"
+path = "src/bin/probe_ffmpeg.rs"
+
+[[bin]]
+name = "probe_avsync"
+path = "src/bin/probe_avsync.rs"
+
+[[bin]]
+name = "probe_gpu"
+path = "src/bin/probe_gpu.rs"
+required-features = ["gpu"]
