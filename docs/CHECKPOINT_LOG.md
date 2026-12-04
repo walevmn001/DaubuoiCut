@@ -91,3 +91,27 @@ Checkpoint được lưu **hai nơi**: (1) file này (local), (2) API web của 
 - **Push:** ✅ THÀNH CÔNG — `origin/main` = `5a6d36159bac8a61b4a2222847e295b2e2215b50` (đã `git fetch` xác minh HEAD trùng origin/main).
 - **Web checkpoint API:** id `2ee55557-67d4-460b-9a30-87b8577caf89` (201 Created). `next_task_id` = `d987ebc4` (P5-T1).
 - **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime); Q-P0-4 (license, xử lý P6). Đã xác nhận các khoảng trống: Transitions, Plugin API/Scripting, effects phong phú, headless/CLI.
+
+---
+
+## CP-P5 — Thiết kế engine độc lập cho sản phẩm riêng
+- **Ngày:** 2026-12-04
+- **Phase:** P5 (`246a266c-f3bf-485b-bed4-9961c76a76cc`)
+- **Task hoàn thành (11/11):** `d987ebc4`, `05fe33fa`, `a9b2de84`, `847f9eb5`, `26970cfb`, `5479d8c8`, `f71a76fc`, `0a8d385b`, `eab0e2bd`, `61f8f5b9`, `29efd89d`
+- **Kết quả / bằng chứng** (`docs/ENGINE_SPEC.md`, §0–§10 + Phụ lục A–C):
+  - §0 Kiến trúc: 6 tầng / **14 crate** (`dc-foundation`, `dc-core-api`, `dc-platform`, `dc-project`, `dc-timeline`, `dc-media`, `dc-audio`, `dc-video`, `dc-animation`, `dc-effects`, `dc-render`, `dc-command`, `dc-session`, `dc-bridge`/`dc-plugin-host`/`dc-app`); phụ thuộc một chiều không chu trình; boundary **C ABI + message + event**.
+  - §1 Project Engine: 2 định dạng (`.dbcutwork` thư mục / `.dbcut` ZIP), UUIDv7, `format_version` + migration registry, autosave debounce + ghi nguyên tử + crash recovery; `extensions`/`view_state` không tham gia render.
+  - §2 Timeline: `SceneTracks{main,overlay,audio}` + `Track.state{locked,muted,solo,hidden}`; insert/move/split/trim/**slip/slide/roll**/snap (theo tick)/ripple; trả `TimelineDiff`.
+  - §3 Media: media pool content-hash (BLAKE3, dedupe+relink), probe **FFmpeg**, derived (thumbnail/filmstrip/waveform/proxy/PCM cache).
+  - §4 Audio: mix graph DAG, lookahead 2s + interval 500ms + latency comp ≤0.25s + resync; retime/pitch qua **SoundTouch (LGPL)** sau trait `TimeStretcher`; offline mix.
+  - §5 Video: decode FFmpeg; compositor **wgpu native** (thay WebGL/WASM) theo pipeline descriptor; shader layer/blend/mask; texture cache content-hash; frame cache.
+  - §6 Effects/Animation/Transition: channel scalar/color/discrete + keyframe + bezier solve (20 vòng); effect pass-graph registry; **Transition Engine thiết kế MỚI** (cross-dissolve/dip/wipe/slide/zoom/blur/luma; audio crossfade; p từ `MediaTime`).
+  - §7 Preview/Render/Export: scheduler wall-clock + frame rounding; render graph `floor(duration/tpf)`; export **FFmpeg** MP4/WebM + HW tùy chọn sau trait; **headless CLI** (`daubuoi-cut render`).
+  - §8 Công nghệ: Rust / wgpu / FFmpeg (LGPL) / SoundTouch (LGPL) / serde (JSON+bincode) / BLAKE3 / UUIDv7 / ZIP.
+  - §9 Bảo mật-ổn định-tài nguyên: plugin sandbox + capability; path validation; panic boundary; atomic write; budget RAM/GPU/disk; thread pool; texture pool LRU.
+  - §10 Ma trận phụ thuộc 14 crate + Engine API + bảng truy vết task→mục.
+- **Quyết định:** D-007 (kiến trúc engine độc lập 14 crate + wgpu + FFmpeg/SoundTouch LGPL).
+- **Commit hash:** `efe673fc9a115ec19a8f9fe2d17b3b36c943ba35`
+- **Push:** ✅ THÀNH CÔNG — `origin/main` = `efe673fc9a115ec19a8f9fe2d17b3b36c943ba35` (đã `git fetch` xác minh HEAD trùng origin/main).
+- **Web checkpoint API:** id `b8ec22df-7e05-47aa-8eec-e5187cb39142` (201 Created). `next_task_id` = `c00611c0` (P6-T1).
+- **Vấn đề tồn đọng:** Q-P0-1 (không chạy runtime); **Q-P0-4** (license FFmpeg/SoundTouch LGPL — chốt ở P6).
