@@ -1,6 +1,6 @@
 # PROGRESS.md — Trạng thái tiến độ
 
-Cập nhật lần cuối: 2026-12-04 (P1)
+Cập nhật lần cuối: 2026-12-04 (P2)
 
 ## Bảng trạng thái theo Phase
 
@@ -8,13 +8,13 @@ Cập nhật lần cuối: 2026-12-04 (P1)
 |---|---|---|---|---|---|
 | P0 | Khởi tạo & kiểm toán 2 repo | 7 | 7 | 0 | 0 |
 | P1 | Tính năng OpenCut Classic | 16 | 16 | 0 | 0 |
-| P2 | Tính năng OpenCut mới | 11 | 0 | 0 | 11 |
+| P2 | Tính năng OpenCut mới | 11 | 11 | 0 | 0 |
 | P3 | Đối chiếu hai phiên bản | 7 | 0 | 0 | 7 |
 | P4 | Thuật toán & luồng xử lý | 16 | 0 | 0 | 16 |
 | P5 | Thiết kế engine độc lập | 11 | 0 | 0 | 11 |
 | P6 | Đặc tả sản phẩm | 7 | 0 | 0 | 7 |
 | P7 | UI/UX & roadmap | 6 | 0 | 0 | 6 |
-| **Tổng** | | **81** | **23** | **0** | **58** |
+| **Tổng** | | **81** | **34** | **0** | **47** |
 
 ## Chi tiết Task
 
@@ -50,7 +50,22 @@ Tất cả 16 task hoàn thành với bằng chứng trong `CLASSIC_FEATURE_CATA
 | b1c4b397 | Hoàn thiện danh mục | done_verified | `CLASSIC_FEATURE_CATALOG.md` |
 | 8c073547 | Checkpoint P1 | done_verified | `CHECKPOINT_LOG.md` CP-P1 |
 
-### P2 — OpenCut mới (0/11) — chưa bắt đầu
+### P2 — OpenCut mới (11/11) — HOÀN TẤT
+Tất cả 11 task hoàn thành với bằng chứng trong `OPENCUT_NEW_FEATURE_CATALOG.md` (nguồn: OpenCut `e6680107`).
+| ID | Task | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| 87bd5b8a | Khám phá module & điểm vào | done_verified | Catalog §2 (130 file, toolchain, entry points) |
+| 008bd116 | Application shell & khả năng editor | done_verified | Catalog §3 (routes, 56 UI web, GPUI shell) |
+| 72a07b76 | Rust core & data model | done_verified | Catalog §4 (`Cargo.toml`, `crates/media/setup`) |
+| 4a38dd73 | Media, Timeline, Preview & Playback | done_verified | Catalog §5 |
+| 720fc3a2 | Audio, Effects, Animation & Rendering | done_verified | Catalog §6 |
+| 5563accc | Export, CLI & headless | done_verified | Catalog §7 |
+| 6cc5548c | Plugin, Editor API & Scripting | done_verified | Catalog §8 |
+| 41c94924 | Desktop, mobile & đa nền tảng | done_verified | Catalog §9 |
+| 302166a8 | Truy vết source & trạng thái | done_verified | Catalog §11 (bảng 20 dòng) |
+| b35f55af | Hoàn thiện danh mục OpenCut mới | done_verified | `OPENCUT_NEW_FEATURE_CATALOG.md` |
+| cf8e2879 | Checkpoint P2 | done_verified | `CHECKPOINT_LOG.md` CP-P2 |
+
 ### P3 — Đối chiếu (0/7) — chưa bắt đầu
 ### P4 — Thuật toán (0/16) — chưa bắt đầu
 ### P5 — Engine spec (0/11) — chưa bắt đầu

@@ -53,17 +53,17 @@
 - [x] `8c073547` Checkpoint P1 — Roadmap & push main
 
 ### P2 — Kiểm kê toàn bộ tính năng OpenCut mới (11 task)
-- [ ] `87bd5b8a` Khám phá module & điểm vào OpenCut mới
-- [ ] `008bd116` Application shell & khả năng editor
-- [ ] `72a07b76` Rust core & data model
-- [ ] `4a38dd73` Media, Timeline, Preview & Playback
-- [ ] `720fc3a2` Audio, Effects, Animation & Rendering
-- [ ] `5563accc` Export, CLI & headless processing
-- [ ] `6cc5548c` Plugin System, Editor API & Scripting
-- [ ] `41c94924` Desktop, mobile & đa nền tảng
-- [ ] `302166a8` Truy vết source code & trạng thái từng tính năng
-- [ ] `b35f55af` Hoàn thiện danh mục tính năng OpenCut mới
-- [ ] `cf8e2879` Checkpoint P2 — Roadmap & push main
+- [x] `87bd5b8a` Khám phá module & điểm vào OpenCut mới
+- [x] `008bd116` Application shell & khả năng editor
+- [x] `72a07b76` Rust core & data model
+- [x] `4a38dd73` Media, Timeline, Preview & Playback
+- [x] `720fc3a2` Audio, Effects, Animation & Rendering
+- [x] `5563accc` Export, CLI & headless processing
+- [x] `6cc5548c` Plugin System, Editor API & Scripting
+- [x] `41c94924` Desktop, mobile & đa nền tảng
+- [x] `302166a8` Truy vết source code & trạng thái từng tính năng
+- [x] `b35f55af` Hoàn thiện danh mục tính năng OpenCut mới
+- [x] `cf8e2879` Checkpoint P2 — Roadmap & push main
 
 ### P3 — Đối chiếu Classic và OpenCut mới (7 task)
 - [ ] `2e4bb738` Chuẩn hóa taxonomy tính năng hai phiên bản
@@ -135,7 +135,9 @@
 │   ├── P0_REPOSITORY_AUDIT.md    # kiểm toán 2 repo
 │   ├── DEPENDENCIES_AND_LICENSES.md
 │   ├── MODULE_MAP.md
-│   └── BUILD_AND_RUN.md
+│   ├── BUILD_AND_RUN.md
+│   ├── CLASSIC_FEATURE_CATALOG.md      # danh mục tính năng OpenCut Classic (P1)
+│   └── OPENCUT_NEW_FEATURE_CATALOG.md  # danh mục tính năng OpenCut mới (P2)
 └── sources/                      # (gitignore) clone read-only 2 repo
     ├── opencut-classic/
     └── opencut/
